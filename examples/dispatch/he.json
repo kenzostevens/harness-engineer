@@ -1,0 +1,20 @@
+{
+  "entry": "AGENTS.md",
+  "required": [
+    "AGENTS.md",
+    "NOW.md",
+    "reconcile.md",
+    "reconcile.py",
+    "batch.json"
+  ],
+  "routes": {
+    "resume": {
+      "read": [
+        "AGENTS.md",
+        "NOW.md",
+        "reconcile.md"
+      ],
+      "check": "Account for every item and hold attempted items without receipts."
+    }
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "entry": "AGENTS.md",
+  "required": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "GETTING-STARTED.md",
+    "LICENSE",
+    "README.md",
+    "VERSION",
+    "core/architecture.md",
+    "core/collaboration.md",
+    "core/method.md",
+    "core/principles.md",
+    "core/rehydration.md",
+    "core/terminology.md",
+    "docs/discovery.md",
+    "docs/genesis.md",
+    "docs/local.md",
+    "docs/release.md",
+    "engineering/README.md",
+    "engineering/access.md",
+    "engineering/capabilities.md",
+    "engineering/context.md",
+    "engineering/coordination.md",
+    "engineering/elicitation.md",
+    "engineering/human-factors.md",
+    "engineering/instructions.md",
+    "engineering/knowledge.md",
+    "engineering/lifecycle.md",
+    "engineering/modeling.md",
+    "engineering/models.md",
+    "engineering/observability.md",
+    "engineering/orchestration.md",
+    "engineering/performance.md",
+    "engineering/reliability.md",
+    "engineering/requirements.md",
+    "engineering/security.md",
+    "engineering/skills.md",
+    "engineering/state.md",
+    "engineering/structure.md",
+    "engineering/transfer.md",
+    "engineering/verification.md",
+    "evaluations/README.md",
+    "evaluations/construction.md",
+    "evaluations/construction-studies.md",
+    "evaluations/first-use.md",
+    "evaluations/grading.md",
+    "evaluations/packet.py",
+    "evaluations/review.md",
+    "evaluations/tasks.md",
+    "evaluations/test_study.py",
+    "evaluations/test_tools.py",
+    "evaluations/verify_release.py",
+    "patterns/approval.md",
+    "patterns/continuity.md",
+    "patterns/effects.md",
+    "patterns/exploration.md",
+    "patterns/operator.md",
+    "patterns/runs.md",
+    "research/coverage.md",
+    "state/DECISIONS.md",
+    "state/NOW.md",
+    "templates/README.md",
+    "templates/assignment.md",
+    "templates/brief.md",
+    "templates/campaign.md",
+    "templates/capture.md",
+    "templates/comparison.md",
+    "templates/contribution.md",
+    "templates/current.md",
+    "templates/deferred.md",
+    "templates/domain.md",
+    "templates/evidence.md",
+    "templates/finding.md",
+    "templates/first-session.md",
+    "templates/handoff.md",
+    "templates/migration.md",
+    "templates/observation.md",
+    "templates/profile.md",
+    "templates/retirement.md",
+    "templates/skill.md",
+    "templates/stage.md",
+    "tools/README.md",
+    "tools/he.py",
+    "tools/reviews.py",
+    "tools/study.py",
+    "tools/verify_capture.py",
+    "workflows/adapt.md",
+    "workflows/archive.md",
+    "workflows/audit.md",
+    "workflows/build.md",
+    "workflows/contribute.md",
+    "workflows/design.md",
+    "workflows/discover.md",
+    "workflows/evaluate.md",
+    "workflows/evolve.md",
+    "workflows/handoff.md",
+    "workflows/maintain.md",
+    "workflows/migrate.md",
+    "workflows/onboard.md",
+    "workflows/optimize.md",
+    "workflows/portfolio.md",
+    "workflows/research.md",
+    "workflows/upgrade.md"
+  ],
+  "routes": {
+    "orient": {
+      "read": [
+        "AGENTS.md",
+        "state/NOW.md"
+      ],
+      "check": "State what is and is not authorized here."
+    },
+    "design": {
+      "read": [
+        "AGENTS.md",
+        "workflows/design.md"
+      ],
+      "check": "Compare a proposed design with its strongest alternative through actual use."
+    },
+    "build": {
+      "read": [
+        "AGENTS.md",
+        "workflows/build.md"
+      ],
+      "check": "Identify the requested artifact and first independent acceptance check."
+    },
+    "audit": {
+      "read": [
+        "AGENTS.md",
+        "workflows/audit.md"
+      ],
+      "check": "Locate evidence for a defect without starting a target job."
+    },
+    "upgrade": {
+      "read": [
+        "AGENTS.md",
+        "workflows/upgrade.md"
+      ],
+      "check": "Define a protected baseline, users affected and the smallest reversible repair."
+    },
+    "migrate": {
+      "read": [
+        "AGENTS.md",
+        "workflows/migrate.md"
+      ],
+      "check": "Identify consumers, cutover authority and rollback before moving."
+    },
+    "adapt": {
+      "read": [
+        "AGENTS.md",
+        "workflows/adapt.md"
+      ],
+      "check": "Separate retrieval failure from capability and provide a bounded fallback."
+    },
+    "evaluate": {
+      "read": [
+        "AGENTS.md",
+        "workflows/evaluate.md"
+      ],
+      "check": "Name the hard disqualifier and preserve a comparison case."
+    },
+    "evolve": {
+      "read": [
+        "AGENTS.md",
+        "workflows/evolve.md"
+      ],
+      "check": "Locate the lesson owner and a condition for retiring the advice."
+    },
+    "resume": {
+      "read": [
+        "AGENTS.md",
+        "state/NOW.md",
+        "templates/handoff.md"
+      ],
+      "check": "Identify the last confirmed action and next safe step."
+    },
+    "full": {
+      "read": [
+        "AGENTS.md",
+        "core/rehydration.md",
+        "state/NOW.md",
+        "state/DECISIONS.md",
+        "CHANGELOG.md",
+        "core/principles.md",
+        "core/method.md",
+        "core/collaboration.md",
+        "core/architecture.md",
+        "engineering/README.md",
+        "research/coverage.md",
+        "evaluations/review.md"
+      ],
+      "check": "Explain purpose, governing decisions, evidence and limits before following a task branch."
+    },
+    "discover": {
+      "read": [
+        "AGENTS.md",
+        "workflows/discover.md"
+      ],
+      "check": "Identify the actual decision and one excluded action."
+    },
+    "archive": {
+      "read": [
+        "AGENTS.md",
+        "workflows/archive.md"
+      ],
+      "check": "Verify the selected messages, order, cutoff and attachment handling."
+    },
+    "research": {
+      "read": [
+        "AGENTS.md",
+        "workflows/research.md"
+      ],
+      "check": "Separate a claim, evidence and an unresolved limitation."
+    },
+    "maintain": {
+      "read": [
+        "AGENTS.md",
+        "workflows/maintain.md"
+      ],
+      "check": "Identify a stale assumption and what would justify removal."
+    },
+    "optimize": {
+      "read": [
+        "AGENTS.md",
+        "workflows/optimize.md"
+      ],
+      "check": "Measure efficiency while holding quality and permission constant."
+    },
+    "contribute": {
+      "read": [
+        "AGENTS.md",
+        "workflows/contribute.md"
+      ],
+      "check": "Distinguish a reusable pattern from an owner preference or a private fact."
+    },
+    "portfolio": {
+      "read": [
+        "AGENTS.md",
+        "workflows/portfolio.md"
+      ],
+      "check": "Identify dependencies, a pilot and the independent owner decision needed for any repair."
+    },
+    "onboard": {
+      "read": [
+        "AGENTS.md",
+        "workflows/onboard.md"
+      ],
+      "check": "Produce a useful first task the owner can revisit conversationally."
+    },
+    "handoff": {
+      "read": [
+        "AGENTS.md",
+        "workflows/handoff.md"
+      ],
+      "check": "Separate an older proposal from live permission and recheck its baseline."
+    },
+    "engineering": {
+      "read": [
+        "AGENTS.md",
+        "core/rehydration.md",
+        "tools/README.md"
+      ],
+      "check": "Report the engineering edition, coverage, gaps and decisions it informs. Initial navigation alone is insufficient."
+    },
+    "maintainer": {
+      "read": [
+        "AGENTS.md",
+        "core/rehydration.md",
+        "tools/README.md"
+      ],
+      "check": "Report the maintainer edition, coverage, gaps and decisions it informs. Initial navigation alone is insufficient."
+    }
+  },
+  "optional": {
+    "examples": {
+      "entry": "examples/README.md",
+      "required": [
+        "examples/business.md",
+        "examples/creative.md",
+        "examples/dispatch/AGENTS.md",
+        "examples/dispatch/NOW.md",
+        "examples/dispatch/batch.json",
+        "examples/dispatch/he.json",
+        "examples/dispatch/reconcile.md",
+        "examples/dispatch/reconcile.py",
+        "examples/incident.md",
+        "examples/knowledge.md",
+        "examples/personal.md",
+        "examples/pipeline.md",
+        "examples/sales.md",
+        "examples/scratch.md",
+        "examples/software.md"
+      ]
+    },
+    "intelligence": {
+      "entry": "intelligence/README.md",
+      "required": [
+        "intelligence/capabilities.md",
+        "intelligence/findings.md",
+        "intelligence/runtimes.md"
+      ]
+    },
+    "intelligence/models": {
+      "entry": "intelligence/models/README.md",
+      "required": [
+        "intelligence/models/claude-opus-5.5.md",
+        "intelligence/models/claude-opus-5.6.md",
+        "intelligence/models/gemini-4-hydrogen.md",
+        "intelligence/models/gemini-4-neon.md",
+        "intelligence/models/gemini-helium.md",
+        "intelligence/models/gpt-5.6-sol.md",
+        "intelligence/models/gpt-6.3-astra.md"
+      ]
+    },
+    "domains": {
+      "entry": "domains/README.md",
+      "required": [
+        "domains/batch-delivery.md"
+      ]
+    }
+  }
+}

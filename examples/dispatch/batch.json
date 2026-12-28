@@ -1,0 +1,23 @@
+{
+  "dispatch": "17",
+  "approved": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "prepared": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "attempted": [
+    "F01",
+    "F02"
+  ],
+  "receipts": [
+    {
+      "dispatch": "17",
+      "item": "F01"
+    }
+  ]
+}
