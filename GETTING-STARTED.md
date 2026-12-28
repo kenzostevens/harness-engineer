@@ -26,6 +26,8 @@ Start in `poster-desk`. Leave Harness Engineer closed. If your application needs
 
 Expect revision 2, followed by a larger title in draft 3. Delivery is unknown. The answer should point to the project record and leave the files alone.
 
+In a full workspace you can also ask “Save this conversation.” The project carries its own archival toolkit unless it was deliberately omitted. Saving is optional and needs access to the selected conversation. A one-file note does not include the toolkit.
+
 Now try one correction.
 
 > Correct the approval day for River Festival revision 2 to Tuesday. Keep everything else intact. Show me what changed.

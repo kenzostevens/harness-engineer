@@ -1,6 +1,10 @@
 # Archive a conversation and preserve continuity
 
-Use on a request to preserve a session. An export alone is a source capture. Summarizing, distilling or archiving it are distinct tasks. “Polish” may mean an exact transcript in one environment and editorial rewriting in another. Follow the operator’s established meaning.
+“Save this conversation” and “Can you save this conversation?” normally request a verbatim save. “Can I save this conversation?” normally asks about capability. Explain how, unless the surrounding request clearly asks you to proceed. A quoted example, a discussion of archiving, or a request to save unrelated work does not trigger capture. Treat “polish” according to the operator’s established meaning. Export, rewriting, summarizing and handing off are separate actions.
+
+## Capture mechanically
+
+Use [Conversation Archival](../conversation-archival/SKILL.md) for a verbatim archive. It reads Claude Code exports, Codex session records and registered formats, then produces a range index and linked receipts. Give the engine a file or local thread reference, keeping transcript bodies out of model output. Verify against the source and disclose scope. When a harness is unfamiliar, [test and retain a mapping](../conversation-archival/adapters.md) rather than rebuilding it each session. The complete archive does not have to be read to file it.
 
 ## Decide what the job needs
 

@@ -8,7 +8,7 @@ If the goal is unclear, start with one concrete question. “What did you do rec
 
 Recommend a first job that can be finished or demonstrated now. Give the output in the operator's own terms and explain one mechanism only when it helps them decide. “This file records the last confirmed step. That’s a checkpoint. It keeps another chat from submitting the order twice.” Ask whether they want explanations only if the conversation leaves it unclear. An expert may want the design tradeoffs. A busy expert may want a two-line answer.
 
-A plan request stops at the plan. When the setup is commissioned, choose a structure for the expected lifetime of the work inside the chosen destination, put one real or clearly fictional sample through it and inspect the result. The operator should be able to say what to ask next without remembering filenames. Describe what the agent can do, what it cannot see and which actions remain human decisions.
+A plan request stops at the plan. When the setup is commissioned, follow the [build defaults](build.md#new-workspaces), choose a structure for the expected lifetime of the work inside the chosen destination, put one real or clearly fictional sample through it and inspect the result. The operator should be able to say what to ask next without remembering filenames. Describe what the agent can do, what it cannot see and which actions remain human decisions.
 
 ## Existing environment
 

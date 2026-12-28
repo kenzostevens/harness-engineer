@@ -11,6 +11,8 @@ A portable skill is a reusable decision procedure that an agent can follow from 
 | Native adapter | A tested benefit needs a host picker, metadata or hook | Multiple copies drift. Generate adapters or point to the master, then test discovery. |
 | Ordinary tool | The result is determined by validated inputs | An agent can bypass a critical precondition. Enforce it in the tool. |
 
+An unfamiliar runtime can teach a reusable adapter. For example, [conversation adapters](../conversation-archival/adapters.md) can save a tested format mapping once, discover it in a fresh process and stop on schema drift. A successful mapping on one export does not qualify unrelated versions or applications.
+
 A short route explains when to open the procedure. The procedure states its scope, required inputs, judgment, output and check. Give an order only where a later step relies on an earlier one. Keep source text and changing facts at their owners. A deeply nested procedure that only says “read the next file” wastes context too.
 
 ## Example entry

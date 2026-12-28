@@ -1,10 +1,22 @@
 # Release review · 1.0.0
 
-The first stable release preserves the 19 engineering disciplines and 17 portable workflows. The [MIT License](../LICENSE) is included in both study editions.
+The main branch extends the archival workflow from the original 1.0.0 tag. The [fixture tests](test_archival.py) cover preservation, interruption and adapter reuse. Results apply to the tested formats. No general compatibility claim extends to every client or model.
+
+This update retains the 19 engineering disciplines and 17 portable workflows. The archival workflow also links one self-contained skill package. The [MIT License](../LICENSE) is included in both study editions.
+
+## Archival checks and limits
+
+The source comparison used independent ordered message digests from existing private captures. The initial tests exposed two gaps. An asynchronous reply can be recorded as a delivery event only, and a fork can point directly to an earlier ancestor. The adapter now handles both. All 19 selected thread views matched their expected body hashes and phases through the recorded cutoffs. This covers 635 distinct visible items with shared history counted once. A referenced paste required separate file bytes. Ten local Claude Code JSONL records were also tested in ZIP containers. Exact-session lookup was also checked using those recorded Claude Code IDs and local files. These tests did not launch a live Claude client.
+
+An isolated first save of 1,200 synthetic messages produced a 67-token JSON result and the repeat returned 66 tokens, measured with o200k_base. The rendered transcript measured about 755,000 tokens. These are text counts. They exclude prior instructions, tool overhead and reasoning. Both runs still process source bytes locally. No cross-model billing or latency claim follows.
+
+## Workspace generation
+
+A new workspace includes the archival procedure unless excluded. The [starter tests](test_tools.py) move a generated workspace, remove its disposable builder and use the local toolkit to save, extend and verify a fictional conversation. They also exercise the opt-out, single-note behavior, tampering, incomplete sources and private-file exclusion. [Installation checks](verify_release.py) generate and validate a workspace from every supported package variant.
 
 ## Release checks
 
-The full installation includes 135 files. Engineering study covers 123. Removing the optional examples, domains and intelligence leaves 105 maintainer files and 93 engineering files. The two editions share the same working manual. Only maintainers receive the evaluation files and origin narrative during study.
+The full installation includes 145 files. Engineering study covers 132. Removing the optional examples, domains and intelligence leaves 115 maintainer files and 102 engineering files. The two editions share the same working manual. Only maintainers receive the evaluation files and origin narrative during study.
 
 A first-use reviewer walked the fictional poster exercise in a disposable project. A read-only return preserved the file and an authorized correction changed just the day. That return was simulated within one session. The earlier development release also had a separate reader check a moved project without this library.
 
@@ -25,4 +37,4 @@ The [construction studies](construction-studies.md) used fictional assignments w
 
 Two subsequent maintenance projects used the method. In one, local fixtures exposed an unsafe replacement sequence and ambiguous cleanup receipts. In another, a direct replacement worked while clearing the old selection before typing the new one introduced an unwanted default. Both projects received local fixes and regression checks. The operational services and physical devices were outside those checks. These observations informed the examples on approval, verification and recovery. They cannot isolate the effect of reading a particular guide.
 
-The package includes fictional examples and aggregate observations. All source conversations, private field records, raw trial submissions and runtime-specific coordination tools remain outside the distribution.
+The package includes fictional examples and aggregate observations. All source conversations, private field records, raw trial submissions and private coordination records remain outside the distribution.

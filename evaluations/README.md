@@ -2,6 +2,8 @@
 
 **Local verification.** The [test suite](test_tools.py) runs on copies in temporary directories. It exercises the CLI, portable file graph, invalid inputs, duplicate IDs and interrupted delivery. Use `python3 -I evaluations/test_tools.py` from the package root. The [review](review.md) distinguishes measured results from untested claims.
 
+**Conversation Archival.** Run `python3 -I evaluations/test_archival.py` for isolated fixture tests covering visible events, attachments, source comparison, continuations, forks, crash recovery and adapter reuse. The workspace tests in `test_tools.py` verify that the starter includes the toolkit, that `--no-archival` omits it and that a moved workspace can save and verify a chat independently.
+
 **Construction.** Use [the construction protocol](construction.md) to compare actual systems, including later use and maintenance. The [three construction studies](construction-studies.md) record results and limits for maintainers. Keep both documents outside the builder’s edition. The packet below is for answers in chat.
 
 **Behavioral evaluation.** Use the [task cards](tasks.md) without the [grader’s notes](grading.md) in a separate fresh session if a model evaluation is authorized. Keep the answer key, prior attempts and the original project out of the actor’s context. The cases are synthetic or abstracted. They exercise decisions without importing live customer information. A reader of this whole folder is not blind.

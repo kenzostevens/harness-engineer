@@ -33,7 +33,7 @@ def package_name(name, *, directory=False):
     check(path.parts and not path.is_absolute() and path.as_posix() == name,
           "Expected a relative package name")
     if not directory:
-        check(path.suffix in {".py", ".md", ".json"} or name in {"VERSION", "LICENSE", ".gitignore"},
+        check(path.suffix in {".py", ".md", ".json"} or name in {"VERSION", "LICENSE", ".gitignore", "conversation-archival/desktop.js"},
               "Unrecognized package type")
     if directory or name != ".gitignore":
         for part in path.parts:

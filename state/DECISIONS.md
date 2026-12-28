@@ -49,3 +49,11 @@ Record what an original workspace supports before a maintainer changes it. Prese
 Keep the 19 disciplines and 17 workflows. Two maintenance projects exposed decisions about what a reader sees, what an owner authorizes and what a recipient should receive. Add contrasting examples where those decisions differ. Keep local policies and raw records with their owners. Revisit if the examples cause needless confirmations or encourage dropping required information.
 
 Preserve full study by request. For a bounded repair, carry the reproduction, relevant constraints and current revision across sessions. A coordinator checks consequential results independently and reopens source history when a specific discrepancy warrants it. A new task or changed scope may require a deeper read.
+
+## 2026-12-28 · Mechanical conversation archival
+
+Keep the preservation contract portable. Provider adapters supply ordered visible events. A deterministic engine renders, verifies and indexes them. Large transcripts need not enter model context for filing. Keep application-specific code optional and require evidence before reusing a new mapping. Revisit an adapter when an export changes or a source comparison fails. Full restoration remains a separate request. The owner accepted the update for `main` at version 1.0.0. Keep the original release tag unchanged and identify later revisions by commit.
+
+## 2026-12-28 · Conversation Archival in new workspaces
+
+The owner wants a fresh project to save a chat without the builder present. Bundle a licensed snapshot, record its hashes and route to it on demand. Keep the start path small. Never copy personal mappings, archives or machine settings. A one-off note, a no-retention request or an equivalent existing service can make a local copy inappropriate. Revisit the default if portability, privacy or maintenance costs change. Existing targets need their own upgrade authorization.

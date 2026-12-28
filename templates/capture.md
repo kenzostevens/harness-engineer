@@ -1,5 +1,7 @@
 # Conversation capture
 
+The [archival toolkit](../conversation-archival/SKILL.md) generates the ordered ranges, byte receipts and asset links. Use this template to document any additional scope decisions or a manual source.
+
 Source application, thread identifier, branch selection, start and cutoff with time zone, retrieval method and destination. State exactly which message types are included.
 
 | Order | Role | Source ID or time | Output range | Asset links | Match status |

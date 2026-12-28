@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.0.0 · 2026-12-28
+## 1.0.0 · Main branch update · 2026-12-28
+
+* New workspace builds include their own archival toolkit and an on-demand save route. Single notes and workspaces created with `--no-archival` omit it. Existing projects are unchanged.
+* “Save this conversation” selects a bound local Claude Code or Codex session. Ambiguous sources require an explicit choice.
+* Added local transcript capture, incremental and fork verification, an automatic range index and reusable tested mappings. See [Conversation Archival](conversation-archival/SKILL.md).
+* The version stays at 1.0.0. The original `v1.0.0` tag and its release downloads are unchanged. Use a commit ID to identify an exact revision of `main`.
+
+## 1.0.0 · Original tag · 2026-12-28
 
 First stable release under the [MIT License](LICENSE). Changes since 0.9.0 follow.
 

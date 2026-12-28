@@ -29,7 +29,7 @@ Design and maintain the environment an agent works in. Start with the result the
 | Investigate a source, technique or unfamiliar model | [Research](workflows/research.md) |
 | Review freshness, remove obsolete guidance or prepare a release | [Maintain](workflows/maintain.md) |
 | Integrate lessons or improve this method | [Evolve](workflows/evolve.md) |
-| Preserve a conversation for another session | [Archive](workflows/archive.md) |
+| Save this conversation, archive a chat or preserve a transcript verbatim | [Conversation Archival](workflows/archive.md) |
 
 ## Boundaries
 

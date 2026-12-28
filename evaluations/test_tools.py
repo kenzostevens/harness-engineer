@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -388,6 +389,158 @@ class Cases(unittest.TestCase):
             self.assertIn("(" + path + ")", src)
             self.assertEqual(spec["routes"][name]["read"], ["AGENTS.md", path])
         self.assertIn("GETTING-STARTED.md", (ROOT / "README.md").read_text())
+
+    @staticmethod
+    def workspace_args(target):
+        return (
+            "new", target, "--shape", "workspace", "--title", "Studio",
+            "--goal", "Keep revision notes", "--boundary", "Local files only",
+            "--check", "Recover the last decision",
+        )
+
+    def test_new_workspace_bundles_only_the_archival_distribution(self):
+        target = self.tmp / "studio"
+        args = self.workspace_args(target)
+        preview = self.run_cli(*args)["summary"]
+        self.assertTrue(preview["conversation_archival"])
+        self.assertFalse(target.exists())
+        built = self.run_cli(*args, "--create")["summary"]
+        self.assertEqual(preview["files"], built["files"])
+        self.assertTrue(built["created"])
+        self.assertEqual(
+            set(built["files"]),
+            {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()},
+        )
+        self.assertFalse((target / "local").exists())
+        spec = json.loads((target / "he.json").read_bytes())
+        kit = "conversation-archival"
+        self.assertEqual(spec["routes"]["start"]["read"], ["AGENTS.md", "NOW.md"])
+        self.assertEqual(spec["routes"]["archive"]["read"], ["AGENTS.md", kit + "/SKILL.md"])
+        self.assertIn("Save this conversation", (target / "AGENTS.md").read_text())
+        dist = json.loads((ROOT / "he.json").read_bytes())
+        declared = {n for n in dist["required"] if n.startswith(kit + "/")}
+        expected = declared | {kit + "/LICENSE"}
+        self.assertEqual({p.name for p in (target / kit).iterdir()}, {Path(f).name for f in expected})
+        receipt = spec["conversation_archival"]
+        self.assertEqual(receipt["version"], (ROOT / "VERSION").read_text().strip())
+        self.assertEqual(set(receipt["sha256"]), expected)
+        for name in expected:
+            source = ROOT / (name if name in declared else "LICENSE")
+            data = (target / name).read_bytes()
+            self.assertEqual(data, source.read_bytes())
+            self.assertEqual(receipt["sha256"][name], hashlib.sha256(data).hexdigest())
+        self.assertFalse(self.run_cli("validate", target)["findings"])
+
+    def test_archival_opt_out_keeps_minimal_workspace(self):
+        dest = self.tmp / "no-retention"
+        args = (*self.workspace_args(dest), "--no-archival")
+        self.assertFalse(self.run_cli(*args)["summary"]["conversation_archival"])
+        self.assertFalse(dest.exists())
+        self.run_cli(*args, "--create")
+        self.assertEqual(
+            {p.name for p in dest.iterdir()},
+            {"AGENTS.md", "CLAUDE.md", "GEMINI.md", "NOW.md", "he.json"},
+        )
+        self.assertNotIn("archiv", (dest / "AGENTS.md").read_text().lower())
+        self.assertEqual(set(json.loads((dest / "he.json").read_bytes())["routes"]), {"start"})
+        self.assertFalse(self.run_cli("validate", dest)["findings"])
+        self.run_cli(*self.workspace_args(dest), "--create", status=2)
+        self.assertFalse((dest / "conversation-archival").exists())
+
+    def test_starter_rejects_damage_and_leaves_existing_files_alone(self):
+        target = self.tmp / "damaged"
+        self.run_cli(*self.workspace_args(target), "--create")
+        tool = target / "conversation-archival" / "archive.py"
+        original = tool.read_bytes()
+        tool.write_text("raise RuntimeError('must not execute target code')\n")
+        result = self.run_cli("validate", target, status=1)
+        self.assertTrue(any("changed or missing" in f["issue"] for f in result["findings"]))
+        tool.write_bytes(original)
+        (target / ".gitignore").unlink()
+        self.run_cli("validate", target, status=1)
+        tool.unlink()
+        self.run_cli("validate", target, status=1)
+        self.run_cli(*self.workspace_args(target), "--create", status=2)
+        self.assertFalse(tool.exists())
+
+    def standalone_builder(self):
+        builder = self.tmp / "builder"
+        (builder / "tools").mkdir(parents=True)
+        shutil.copyfile(CLI, builder / "tools/he.py")
+        for f in ("he.json", "VERSION", "LICENSE"):
+            shutil.copyfile(ROOT / f, builder / f)
+        kit = builder / "conversation-archival"
+        kit.mkdir()
+        for f in json.loads((ROOT / "he.json").read_bytes())["required"]:
+            if f.startswith("conversation-archival/"):
+                shutil.copyfile(ROOT / f, builder / f)
+        (kit / "private.json").write_text("do not ship")
+        (kit / "registry").mkdir()
+        (kit / "registry" / "SKILL.md").write_text("do not ship")
+        return builder
+
+    def test_incomplete_builder_fails_before_creating_destination(self):
+        builder = self.standalone_builder()
+        source = builder / "conversation-archival/sources.py"
+        source.unlink()
+        target = self.tmp / "no-partial"
+        args = [sys.executable, "-I", "tools/he.py", *self.workspace_args(target), "--create"]
+        self.assertEqual(subprocess.run(args, cwd=builder, capture_output=True).returncode, 2)
+        self.assertFalse(target.exists())
+        if os.name != "nt":
+            source.symlink_to(ROOT / "conversation-archival/sources.py")
+            self.assertEqual(subprocess.run(args, cwd=builder, capture_output=True).returncode, 2)
+            self.assertFalse(target.exists())
+        subprocess.run(args + ["--no-archival"], cwd=builder, capture_output=True, check=True)
+        self.assertFalse((target / "conversation-archival").exists())
+
+    def test_archival_independent_after_builder_removal(self):
+        builder = self.standalone_builder()
+        target = self.tmp / "first build"
+        subprocess.run(
+            [sys.executable, "-I", "tools/he.py", *self.workspace_args(target), "--create"],
+            cwd=builder, capture_output=True, check=True,
+        )
+        shutil.rmtree(builder)
+        target = target.rename(self.tmp / "moved workspace")
+        kit = target / "conversation-archival"
+        self.assertFalse((kit / "private.json").exists() or (kit / "registry").exists())
+        self.assertTrue(all(not f.is_symlink() for f in target.rglob("*")))
+        source = self.tmp / "source.json"
+        user = "  Keep the exact line.\n"
+        records = [
+            {"id": "a", "role": "user", "text": user},
+            {"id": "b", "role": "assistant", "text": "Recorded."},
+        ]
+        source.write_text(json.dumps({
+            "format": "conversation.v1", "thread": "sample",
+            "complete": True, "messages": records,
+        }))
+        out = target / "local/conversations/sample"
+
+        def invoke(*args):
+            result = subprocess.run(
+                [sys.executable, "-I", "conversation-archival/archive.py", *args],
+                cwd=target, check=True, capture_output=True,
+                env={**os.environ, "CONVERSATION_ARCHIVAL_HOME": str(self.tmp / "registry")},
+            )
+            self.assertNotIn(user.strip().encode(), result.stdout)
+            return json.loads(result.stdout)
+
+        save = ("save", source, "--out", out)
+        self.assertEqual(invoke(*save, "--until", "a")["added"], 1)
+        self.assertEqual(invoke(*save)["added"], 1)
+        self.assertEqual(invoke(*save)["added"], 0)
+        self.assertEqual(invoke("verify", out, "--source", source)["check"], "source")
+        self.assertEqual(invoke("verify", out)["messages"], 2)
+        first = sorted(out.glob("part-*"))[0]
+        raw = (first / "transcript.md").read_bytes()
+        message = json.loads((first / "verification.json").read_bytes())["messages"][0]
+        self.assertEqual(raw[message["start"]:message["end"]], user.encode())
+        result = self.run_cli("validate", target)
+        self.assertFalse(result["findings"])
+        self.assertNotIn(user.strip(), json.dumps(result))
+        self.assertIn("/local/conversations/", (target / ".gitignore").read_text().splitlines())
 
     def test_generated_workspace_survives_move(self):
         target = self.tmp / "first"

@@ -49,7 +49,7 @@ Read each `next` section in full. Repeat `next` if interrupted before the end. A
 
 Keep private files out of the manifest. Only declared files are read for study. Ignore local private storage, Git metadata, the local virtual environment, caches and .DS_Store. A developer checkout with extra files may require an isolated package copy. Keep a record of any missing parts. The reader does not open optional material outside this installation.
 
-## Make an empty starting point deliberately
+## Make a new workspace or note
 
 ```sh
 python3 -I tools/he.py new ../menu-study --shape note --title 'Menu comparison' \
@@ -58,7 +58,19 @@ python3 -I tools/he.py new ../menu-study --shape note --title 'Menu comparison' 
   --check 'Inspect the final digit at 360 pixels.'
 ```
 
-This previews the proposed filenames. Replace the destination with an authorized new location outside this package. Only add `--create` for a requested build. Use `--shape workspace` for an entry, two thin pointers, a current record and a small manifest. Supply trusted text. Existing destinations are refused. If a disk failure interrupts writing, inspect the partial directory before doing anything else. A generated starter still needs real inputs and domain checks.
+This previews a single `BRIEF.md`. For a continuing workspace, preview the default below.
+
+```sh
+python3 -I tools/he.py new ../studio --shape workspace --title Studio \
+  --goal 'Track poster revisions.' --boundary 'Keep drafts local.' \
+  --check 'Recover the last approved revision.'
+```
+
+Choose an authorized new location outside this package. Add `--create` to write the preview. Add `--no-archival` for a workspace that should omit the toolkit. Choose this explicitly when the [build criteria](../workflows/build.md#new-workspaces) apply. The command does not interpret free-form project boundaries. Existing destinations are refused. If interrupted during writing, inspect partial output before retrying.
+
+The workspace includes one shared entry, Claude and Gemini pointers, a current record and a manifest. The default also copies the nine [toolkit files](../conversation-archival/SKILL.md) declared under `conversation-archival/` in the package manifest and the package license as `conversation-archival/LICENSE`. Only the named distribution files travel. No conversation, registry, account setting or native installation is copied. The ordinary start route skips the toolkit. A private save can use `local/conversations/<thread-id>/`, excluded by the generated `.gitignore`. Git exclusions do not control cloud sync or local access. Use a private location outside shared storage when needed.
+
+For a custom build, take these same files from a clean starter, link the skill from the project's own manual and merge the ignore rule without replacing existing rules. If using `he.json`, retain the archive route, required paths and checksum record. The validator compares the toolkit with its recorded hashes. To refresh, compare a fresh starter with the installed copy, preserve local changes, then replace only the approved files and their receipt. Test a fictional save and source check from the target alone. There is no background update.
 
 ## Scope and limitations
 
@@ -67,6 +79,10 @@ The [package manifest](../he.json) defines required files and optional modules. 
 The scanner excludes symlinks, nested repositories, most dot directories, common archives, private, raw, dependency and generated folders. It can inspect Markdown inside .agents, .claude, .codex and .gemini. Files over 4 MiB, binary inputs and invalid UTF-8 are skipped with a note or rejected on explicit reads. The local, transcripts and results directories are also excluded. These filters are conveniences, not an access-control boundary. Do not aim it at mixed roots or confidential stores. Excluded or external links are not evidence of a verified target.
 
 The parser does not implement all Markdown, images, arbitrary HTML, wiki syntax, YAML, references embedded in prose or every application’s import rules. Check those separately. A zero count can mean no applicable files. Treat unusually small inventories as a question about scope.
+
+## Create a conversation archive
+
+Use the [portable archival instructions](../conversation-archival/SKILL.md). The toolkit generates the transcript and receipts, compares against the selected source and supports persistent, tested data mappings. For a fork, use the toolkit verifier for the full history including inherited items. The standalone verifier below checks local parts only and needs at least one part.
 
 ## Check a conversation archive
 

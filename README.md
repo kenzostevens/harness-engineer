@@ -2,6 +2,8 @@
 
 Build a workspace an AI agent can use again tomorrow. Give a file-reading agent one real task and this folder. It can design the instructions, tools, records and checks that let a new conversation pick up where the last one stopped.
 
+**Version 1.0.0** · Use the `main` branch for Conversation Archival automation and the new workspace defaults. The original `v1.0.0` tag and its downloads preserve the earlier snapshot.
+
 **[Try a first project](GETTING-STARTED.md)** · [Choose a workflow](AGENTS.md) · [Study the method](core/rehydration.md) · [Check this edition](evaluations/review.md)
 
 ## Start here
@@ -31,9 +33,16 @@ A **harness** is what surrounds a model as it works, including its instructions,
 | [Build a workspace](workflows/build.md) | “Create a local project for tracking revisions. Show me how to resume it. Never send anything.” |
 | [Inspect an existing system](workflows/audit.md) | “Trace why this report says complete when a result is missing. Findings only.” |
 | [Apply a repair](workflows/upgrade.md) | “Fix the approved issue. Reproduce it first and show that the other outputs still work.” |
+| [Conversation Archival](workflows/archive.md) | “Save this conversation.” |
 | [Change the operating model](workflows/adapt.md) | “Design the part a smaller model can reliably handle. Show where it should stop.” |
 
 The [shared manual](AGENTS.md) routes 17 workflows. A two-way review can also identify what the project teaches the method. A recommendation is advisory until implementation is requested.
+
+New workspaces include Conversation Archival by default. It runs only on request and remains usable after moving the workspace. Single notes stay lean. See [starter options](tools/README.md#make-a-new-workspace-or-note) for `--no-archival`.
+
+**Saving a chat.** Ask “Can you save this conversation?” The [included skill](conversation-archival/SKILL.md) can extract and verify a local Claude Code or Codex session when the host exposes its ID and transcript. No separate skill installation is required. From this folder you can also run `python3 -I conversation-archival/archive.py save current --out DEST` with a private destination outside the package. Substitute an authorized export path for `current` when needed.
+
+A new user can start with the built-in readers. For another provider, [test a mapping](conversation-archival/adapters.md) against an independent example. Registration saves a reusable adapter and its own skill instructions in a private registry. Complex sources can require a converter.
 
 ## How much does the agent need to read?
 
@@ -42,10 +51,10 @@ For everyday work, start with one job. For a major design, you can ask for the c
 | Route | Approximate text tokens |
 |---|---:|
 | Shared entry | 700 |
-| Entry plus one workflow | 1,000–1,500 |
-| Deep orientation (legacy `full`) | 7,500 |
-| Complete engineering study | 59,000 |
-| Complete maintainer study | 77,000 |
+| Entry plus one workflow | 1,000–1,600 |
+| Deep orientation (legacy `full`) | 8,000 |
+| Complete engineering study | 78,000 |
+| Complete maintainer study | 104,000 |
 
 Rounded estimates for the complete installation using `o200k_base`. The totals are alternatives. A model’s tokenizer, host instructions, tools, conversation and your project files affect actual usage.
 

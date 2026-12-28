@@ -13,6 +13,21 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
 PACKAGE = Path(__file__).resolve().parents[1]
+# Only these distribution files may cross from the builder into a new project.
+ARCHIVE_KIT = "conversation-archival"
+ARCHIVE_FILES = (
+    "SKILL.md",
+    "adapters.md",
+    "archive.py",
+    "capture.md",
+    "desktop.js",
+    "records.py",
+    "registry.py",
+    "sources.py",
+    "storage.py",
+)
+ARCHIVE_ENTRY = f"{ARCHIVE_KIT}/SKILL.md"
+ARCHIVE_PRIVATE = "/local/conversations/"
 SKIP = {
     "node_modules",
     "vendor",
@@ -487,6 +502,8 @@ class Inspector:
                 or (f.endswith(".md") and not self.files.get(f, "").strip())
             ):
                 self.flag(f, "required file missing or empty", "error")
+        if "conversation_archival" in spec:
+            self.check_archival(spec)
         sizes = {}
         for job, r in spec["routes"].items():
             paths = r["read"]
@@ -514,6 +531,72 @@ class Inspector:
         for f in sorted(set(self.files) - seen):
             self.flag(f, "not reachable from entry by supported links")
 
+    def check_archival(self, spec):
+        # Compare with the workspace's own receipt, never a newer builder checkout.
+        receipt = spec["conversation_archival"]
+        hashes = receipt["sha256"]
+        required = {n for n in spec["required"] if n.startswith(ARCHIVE_KIT + "/")}
+        if not isinstance(hashes, dict) or not hashes or set(hashes) != required:
+            raise ValueError("incomplete Conversation Archival inventory")
+        for name, digest in hashes.items():
+            path = local(self.root, name)
+            if (
+                not path.is_file() or path.stat().st_size > 4 * 1024 * 1024
+                or hashlib.sha256(path.read_bytes()).hexdigest() != digest
+            ):
+                self.flag(name, "bundled archival file changed or missing", "error")
+        route = spec["routes"].get("archive", {})
+        if ARCHIVE_ENTRY not in hashes or ARCHIVE_ENTRY not in route.get("read", []):
+            self.flag("he.json", "missing conversation save route", "error")
+        ignore = self.root / ".gitignore"
+        if (
+            ignore.is_symlink()
+            or not ignore.is_file()
+            or not {ARCHIVE_PRIVATE, "/local/"} & set(read(ignore).splitlines())
+        ):
+            self.flag(".gitignore", "check private conversation storage exclusion", "error")
+
+
+def add_archival(files, contract):
+    """Prepare an independent, allowlisted snapshot before touching the destination."""
+    names = {f"{ARCHIVE_KIT}/{name}" for name in ARCHIVE_FILES}
+    manifest = json.loads(read(local(PACKAGE, "he.json")))
+    declared = {n for n in manifest["required"] if n.startswith(ARCHIVE_KIT + "/")}
+    if names != declared or "LICENSE" not in manifest["required"]:
+        raise ValueError("reconcile the archival distribution and starter inventory")
+    hashes = {}
+    for source in (*sorted(names), "LICENSE"):
+        path = local(PACKAGE, source)
+        if not path.is_file() or not 0 < path.stat().st_size <= 4 * 1024 * 1024:
+            raise ValueError("missing archival dependency: " + source)
+        data = path.read_bytes()
+        name = f"{ARCHIVE_KIT}/LICENSE" if source == "LICENSE" else source
+        files[name] = data
+        hashes[name] = hashlib.sha256(data).hexdigest()
+    files[".gitignore"] = ARCHIVE_PRIVATE + "\n"
+    files["AGENTS.md"] += (
+        "\n## Save a conversation\n\n"
+        "On “Save this conversation” or “Can you save this conversation?”, follow "
+        f"[Conversation Archival]({ARCHIVE_ENTRY}). Open it only for that job. "
+        "Answer capability questions without saving. Never capture automatically.\n\n"
+        "For a private workspace use a separate `local/conversations/<thread-id>/` "
+        "per branch. Reuse it on later saves. In a shared or synced workspace choose "
+        "an approved private destination outside the project. Verify the source "
+        "and report the cutoff and any gaps.\n"
+    )
+    contract["required"].extend(hashes)
+    contract["routes"]["archive"] = {
+        "read": ["AGENTS.md", ARCHIVE_ENTRY],
+        "check": "Verify the saved messages and attachments against the selected source.",
+    }
+    version = read(local(PACKAGE, "VERSION")).strip()
+    if not version:
+        raise ValueError("missing archival package version")
+    contract["conversation_archival"] = {
+        "version": version,
+        "sha256": hashes,
+    }
+
 
 def starter(args):
     dest = guard(args.folder)
@@ -530,6 +613,7 @@ def starter(args):
     ):
         raise ValueError("supply four nonempty single-line values")
     text = f"# {args.title}\n\n{args.goal}\n\n## Boundary\n\n{args.boundary}\n\n## Acceptance\n\n{args.check}\n"
+    bundled = args.shape == "workspace" and not args.no_archival
     files = {}
     if args.shape == "note":
         files["BRIEF.md"] = text
@@ -548,13 +632,23 @@ def starter(args):
             "required": list(files),
             "routes": {"start": {"read": ["AGENTS.md", "NOW.md"], "check": args.check}},
         }
+        if bundled:
+            add_archival(files, contract)
         files["he.json"] = json.dumps(contract, indent=2) + "\n"
     if args.create:
         dest.mkdir()
+        if bundled:
+            (dest / ARCHIVE_KIT).mkdir()
         for name, body in files.items():
-            with (dest / name).open("x", encoding="utf-8") as out:
-                out.write(body)
-    return {"destination": str(dest), "created": args.create, "files": list(files)}
+            data = body if isinstance(body, bytes) else body.encode("utf-8")
+            with (dest / name).open("xb") as out:
+                out.write(data)
+    return {
+        "destination": str(dest),
+        "created": args.create,
+        "files": list(files),
+        "conversation_archival": bundled,
+    }
 
 
 def main():
@@ -587,6 +681,10 @@ def main():
             cmd.add_argument("--shape", choices=["note", "workspace"], required=True)
             for key in ("title", "goal", "boundary", "check"):
                 cmd.add_argument("--" + key, required=True)
+            cmd.add_argument(
+                "--no-archival", action="store_true",
+                help="omit the local Conversation Archival kit from a new workspace",
+            )
             cmd.add_argument("--create", action="store_true")
     args = parser.parse_args()
     try:

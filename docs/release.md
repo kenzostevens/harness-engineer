@@ -24,6 +24,7 @@ The supported interfaces are the shared entry, documented workflow names, manife
 
 ```sh
 python3 -I evaluations/test_tools.py
+python3 -I evaluations/test_archival.py
 python3 -I evaluations/test_study.py
 python3 -I evaluations/verify_release.py
 ```

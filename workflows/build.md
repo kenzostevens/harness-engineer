@@ -4,7 +4,15 @@ Use when the operator asks to create a workspace, tool, skill or operating metho
 
 **Bound the work.** Resolve the exact destination and repository boundary. Check the destination and its ancestors for instructions, existing content and concurrent edits. Distinguish scratch work from a durable workspace. Creating a directory does not require creating a repository. In the host environment, repository creation and pushes have their own authorization.
 
-**Build from actual use.** Work backwards from the deliverable. Where a choice is open, a [working comparison](../patterns/exploration.md) can show what a more ambitious design would make possible. For recurring work, follow [an ordinary change](../engineering/modeling.md) through to its effect. Give the user a visible output and the operator a way to know whether it worked. A project with almost no state can use one note. For shared work, adapt a [brief](../templates/brief.md), [current record](../templates/current.md) or [stage definition](../templates/stage.md) as needed. An optional [starter tool](../tools/README.md) creates empty scaffolding.
+**Build from actual use.** Work backwards from the deliverable. Where a choice is open, a [working comparison](../patterns/exploration.md) can show what a more ambitious design would make possible. For recurring work, follow [an ordinary change](../engineering/modeling.md) through to its effect. Give the user a visible output and the operator a way to know whether it worked. A project with almost no state can use one note. For shared work, adapt a [brief](../templates/brief.md), [current record](../templates/current.md) or [stage definition](../templates/stage.md) as needed. The [starter tool](../tools/README.md#make-a-new-workspace-or-note) previews and creates a new folder.
+
+## New workspaces
+
+Include [Conversation Archival](archive.md) by default in a continuing workspace, including custom builds. Prefer `tools/he.py new --shape workspace` and tailor the result. For a custom layout, use the [same portable files and privacy rules](../tools/README.md#make-a-new-workspace-or-note). Route “Save this conversation” from the project's own entrance. Test the local copy with fictional data. Never save a real chat during setup or make transcripts required reading.
+
+Use a single note for one-off work. Omit the toolkit when the owner declines it, retention is prohibited, the target cannot run the code or an equivalent capability already serves the project. Use `--no-archival` and briefly explain the reason in the handback. Leave existing workspaces alone unless their upgrade is requested.
+
+## Check the result
 
 **Make it resumable.** Give each fact an owner. Identify what can be regenerated. Preserve decisions, reasons and valuable unresolved alternatives within the agreed scope. Use the [state pattern](../patterns/continuity.md) only as far as needed. Protect raw inputs and any pre-existing approved outputs.
 

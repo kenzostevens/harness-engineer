@@ -92,7 +92,7 @@ def copy_files(target, names):
             "private or hidden package path",
         )
         require(
-            p.suffix in {".py", ".md", ".json"} or name in {"VERSION", "LICENSE", ".gitignore"},
+            p.suffix in {".py", ".md", ".json"} or name in {"VERSION", "LICENSE", ".gitignore", "conversation-archival/desktop.js"},
             "unrecognized package type",
         )
         src = ROOT / p
@@ -161,6 +161,15 @@ def main():
             copy_files(root, names)
             require(not (root / "local").exists(), "local material included")
             v = run(root, "validate", ".")
+            workspace = Path(tmp) / (label + "-workspace")
+            created = run(root, "new", str(workspace), "--shape", "workspace",
+                          "--title", "Review", "--goal", "Keep decisions",
+                          "--boundary", "Local only", "--check", "Recover one decision",
+                          "--create")
+            require(created["conversation_archival"], "missing workspace default")
+            require("archive" in run(root, "validate", str(workspace))["route_words"],
+                    "missing archive route in new workspace")
+            require(not (workspace / "local").exists(), "unexpected private state")
             teaching = {n for n in names if not n.startswith("evaluations/") and n != "docs/genesis.md"}
             check_study(root, "maintainer", set(names))
             study_map = check_study(root, "engineering", teaching)
