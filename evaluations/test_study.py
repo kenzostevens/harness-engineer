@@ -71,6 +71,23 @@ class Study(unittest.TestCase):
                 verify(self.root)
             path.write_bytes(good)
 
+    def test_loop_guidance_is_reachable_from_both_procedures(self):
+        visible = runpy.run_path(str(self.root / "evaluations/verify_release.py"))["visible"]
+        target = "engineering/orchestration.md"
+
+        def body(name):
+            return re.sub(r"<!--.*?(?:-->|\Z)", "", visible(self.root / name), flags=re.S)
+
+        page = body(target)
+        section = re.search(r"^## Loop engineering[ \t]*$(.*?)(?=^##? |\Z)", page, re.M | re.S)
+        self.assertIsNotNone(section)
+        self.assertTrue(section[1].strip(), "empty loop guidance")
+        for job in ("design", "build"):
+            with self.subTest(job=job):
+                page = body("workflows/" + job + ".md")
+                links = re.findall(r"(?<!!)\[[^\]\n]+\]\(([^)]+)\)", page)
+                self.assertIn("../" + target + "#loop-engineering", links)
+
     def test_visible_navigation_and_ignore_rule(self):
         checks = runpy.run_path(str(self.root / "evaluations/verify_release.py"))
         spec = json.loads((self.root / "he.json").read_bytes())

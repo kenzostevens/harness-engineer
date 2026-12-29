@@ -1,8 +1,24 @@
-# Release review · 1.1.0
+# Release review · 1.1.1
+
+The accepted candidate passed 93 tests and six installation checks on each of Python 3.9 and 3.12. The stable edition changes only version and release records.
+
+The [loop engineering example](../engineering/orchestration.md#loop-engineering) connects the design and build procedures to an existing discipline. The [study tests](test_study.py) verify the two direct Markdown links and their target section. A link alone cannot establish that an agent will choose the right next step.
+
+## What the trial showed
+
+One builder created three separate project folders in sequence from the same fictional brief. The builder consulted selected pages of the original manual, a variant adding links and a draft with the example. The original route already produced a usable project. The direct links put that decision one step from either procedure, and the example shows how to check a missing population when the evidence initially agrees.
+
+A second agent started with a moved project and no engineering manual. A status request preserved all files. The operator found an omitted channel, kept an issued record intact and revised the decision after a temporary change of priority. All three builds supported the correct original decision on the common input. Changing one eligibility field in another copy produced a justified tie. Several setup notes still described an empty or expected inbox after data arrived. The operator checked the files. The build procedure now asks where to look for later arrivals.
+
+After review, we clarified hard limits and required coverage, then repeated construction with the same builder. The operator correctly left a new decision conditional on missing evidence. After a move and a late record, the operator reported what changed without writing or lifting a pause. Following explicit resumption, the operator saved the tie and retained the conditional review. Final wording clarifies that a checked result can serve as the checkpoint and an investigation can close with an open question.
+
+These are local exercises with one model family. The reviewers worked separately. Each retained experience across follow-ups. The first operating exercise used the illustrated draft. The later comparisons and return were exposed. We did not establish a performance improvement, induce host compaction, or test unattended operation or external delivery. The default starter and archival code are unchanged.
+
+## Prior evidence from 1.1.0
 
 The accepted candidate passed 92 tests and six installation checks on each of Python 3.9 and 3.12. The stable edition changes only version and release records. See the [release procedure](../docs/release.md) to reproduce the checks.
 
-## What changed and what was observed
+### What changed and what was observed
 
 * A broad inspection once followed links in a private transcript kept under history/conversations. A temporary fixture reproduced the failure with the old tool. The first repair still allowed a parent to read a nested workspace's custom private folder. Retesting with the revised inspector covered parent and child scans, direct requests, a malformed declaration and a neighboring ordinary document with a real broken link. Tests observe directory traversal and file reads. A declaration applies only within the selected root. Git tracking and export checks remain separate.
 * An operator without the builder or the previous conversation checked an interrupted fictional project. The status request left all 22 files unchanged. A later correction reached the right record and preserved the previous issued copy. The operator also introduced a packing column. The original fields matched and the exact expected file did not. The revised guidance mentions required formats. In a separate exercise with a fixed format, the same reader produced the expected file byte for byte.

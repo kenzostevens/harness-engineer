@@ -8,6 +8,8 @@
 
 **Retirement.** Compare the same failure with a workaround enabled and removed in disposable projects. Preserve the evaluator and check an unaffected task. Retire only the tested intervention after reviewing both outcomes. Preserve a fallback for other environments. See [the criteria](../templates/retirement.md).
 
+**Loop engineering.** Give a fresh operator only the built project and a question. Preserve its first complete answer before providing any hint. Compare a decisive omitted record with a duplicate that should leave the answer alone. Change the goal and check what becomes relevant again. Verify protected work and the actual next action after a return. An ordinary one-off should still finish directly.
+
 **Construction.** Use [the construction protocol](construction.md) to compare actual systems, including later use and maintenance. The [three construction studies](construction-studies.md) record results and limits for maintainers. Keep both documents outside the builder’s edition. The packet below is for answers in chat.
 
 **Behavioral evaluation.** Use the [task cards](tasks.md) without the [grader’s notes](grading.md) in a separate fresh session if a model evaluation is authorized. Keep the answer key, prior attempts and the original project out of the actor’s context. The cases are synthetic or abstracted. They exercise decisions without importing live customer information. A reader of this whole folder is not blind.

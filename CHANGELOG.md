@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 · Loop Engineering · 2026-12-29
+
+The design and build procedures now point to an example of choosing the next investigation, recognizing missing evidence and reconsidering earlier work when the goal changes. The example is in the existing workflow orchestration discipline.
+
+Existing workspaces need no migration. The starter, commands, archive format and declared startup paths are unchanged. Nothing starts or repeats automatically.
+
 ## 1.1.0 · Continuity and memory · 2026-12-29
 
 * A new workspace keeps a small, replaceable record of current work. Its resume route checks the actual revision, open decisions and uncertain effects even when no chat is available.

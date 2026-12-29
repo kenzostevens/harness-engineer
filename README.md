@@ -2,7 +2,7 @@
 
 Build a workspace an AI agent can use again tomorrow. Give a file-reading agent one real task and this folder. It can design the instructions, tools, records and checks that let a new conversation pick up where the last one stopped.
 
-**Version 1.1.0** · Continuity and memory. See [changes](CHANGELOG.md) and [verification limits](evaluations/review.md).
+**Version 1.1.1** · Loop Engineering. See [changes](CHANGELOG.md) and [verification limits](evaluations/review.md).
 
 **[Try a first project](GETTING-STARTED.md)** · [Choose a workflow](AGENTS.md) · [Study the method](core/rehydration.md) · [Check this edition](evaluations/review.md)
 
@@ -38,6 +38,8 @@ A **harness** is what surrounds a model as it works, including its instructions,
 
 The [shared manual](AGENTS.md) routes 17 workflows. A two-way review can also identify what the project teaches the method. A recommendation is advisory until implementation is requested.
 
+**Working through an open question.** Ask “How would this project decide what to investigate next, or when to stop?” [Loop engineering](engineering/orchestration.md#loop-engineering) shows how to challenge an apparent answer and preserve a useful result when the goal changes.
+
 **Returning after a break.** Ask “Where did we stop? Just check.” New workspaces keep their current position in a short record. A returning agent checks the actual revision, outstanding effects and scope before resuming. It can use the project without the original chat. See [how a return works](patterns/continuity.md#return-after-an-interruption) and [when to retire a workaround](engineering/lifecycle.md#test-removal).
 
 New workspaces include Conversation Archival by default. Capture runs on request unless the owner explicitly chooses [project milestone saves](workflows/archive.md#saving-at-project-milestones). The toolkit remains usable after moving the workspace. Single notes stay lean. See [starter options](tools/README.md#make-a-new-workspace-or-note) for `--no-archival`.
@@ -54,9 +56,9 @@ For everyday work, start with one job. For a major design, you can ask for the c
 |---|---:|
 | Shared entry | 700 |
 | Entry plus one workflow | 1,000–1,950 |
-| Deep orientation (legacy `full`) | 10,000 |
-| Complete engineering study | 83,000 |
-| Complete maintainer study | 112,000 |
+| Deep orientation (legacy `full`) | 11,000 |
+| Complete engineering study | 84,000 |
+| Complete maintainer study | 114,000 |
 
 Rounded estimates for the complete installation using `o200k_base`. The totals are alternatives. A model’s tokenizer, host instructions, tools, conversation and your project files affect actual usage.
 

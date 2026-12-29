@@ -8,7 +8,7 @@ Use when the operator asks to create a workspace, tool, skill or operating metho
 
 ## New workspaces
 
-Give a continuing project a way to [return after an interruption](../patterns/continuity.md#return-after-an-interruption). The starter's `start` and `resume` routes share the same two files. Tailor the dated position to the work. Replace the initial setup note at the first real checkpoint. When an issue tracker or run receipt already owns progress, point to it. A status question needs no update.
+Give a continuing project a way to [return after an interruption](../patterns/continuity.md#return-after-an-interruption). When results can redirect the work, put the [decision about the next pass](../engineering/orchestration.md#loop-engineering) beside the task. The starter's `start` and `resume` routes share the same two files. Tailor the dated position to the work. If inputs arrive independently, say where to check for arrivals since that checkpoint. Replace the initial setup note at the first real checkpoint. When an issue tracker or run receipt already owns progress, point to it. A status question needs no update.
 
 Include [Conversation Archival](archive.md) by default in a continuing workspace, including custom builds. Prefer `tools/he.py new --shape workspace` and tailor the result. For a custom layout, use the [same portable files and privacy rules](../tools/README.md#make-a-new-workspace-or-note). Route “Save this conversation” from the project's own entrance. Test the local copy with fictional data. Never save a real chat during setup or make transcripts required reading.
 

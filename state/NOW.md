@@ -1,6 +1,6 @@
 # Current state
 
-**2026-12-29 · 1.1.0 · Continuity and memory.** This edition improves recovery after interruptions, keeps transcript capture optional, excludes private archive roots during inspection and adds retirement criteria. The [changelog](../CHANGELOG.md) records compatibility. The original 1.0.0 release and its tag remain unchanged.
+**2026-12-29 · 1.1.1 · Loop Engineering.** This release explains how to choose a useful next step, account for missing evidence and stop at the right boundary. See [the example](../engineering/orchestration.md#loop-engineering) and [compatibility notes](../CHANGELOG.md).
 
 For existing workspaces, see [private inspection boundaries](../tools/README.md#private-inspection-boundaries) before scanning custom layouts. No migration runs automatically. A request for status leaves everything in place.
 
