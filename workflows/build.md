@@ -8,9 +8,13 @@ Use when the operator asks to create a workspace, tool, skill or operating metho
 
 ## New workspaces
 
+Give a continuing project a way to [return after an interruption](../patterns/continuity.md#return-after-an-interruption). The starter's `start` and `resume` routes share the same two files. Tailor the dated position to the work. Replace the initial setup note at the first real checkpoint. When an issue tracker or run receipt already owns progress, point to it. A status question needs no update.
+
 Include [Conversation Archival](archive.md) by default in a continuing workspace, including custom builds. Prefer `tools/he.py new --shape workspace` and tailor the result. For a custom layout, use the [same portable files and privacy rules](../tools/README.md#make-a-new-workspace-or-note). Route “Save this conversation” from the project's own entrance. Test the local copy with fictional data. Never save a real chat during setup or make transcripts required reading.
 
 Use a single note for one-off work. Omit the toolkit when the owner declines it, retention is prohibited, the target cannot run the code or an equivalent capability already serves the project. Use `--no-archival` and briefly explain the reason in the handback. Leave existing workspaces alone unless their upgrade is requested.
+
+Only a specific request for [ongoing capture](archive.md#saving-at-project-milestones) warrants a standing instruction. For a lasting workaround, leave [removal criteria](../templates/retirement.md) with its owner. The next client may solve the problem directly.
 
 ## Check the result
 
@@ -23,3 +27,5 @@ Use a single note for one-off work. Omit the toolkit when the owner declines it,
 ## Check everyday operation
 
 For continuing work, a second session in the target alone should find the governing state, handle a correction and report the outcome without the engineering library. If the owner expects to return, keep a [usable example](../templates/first-session.md) where the next conversation can find it. A sentence at the existing entrance may suffice. Where a shared dependency is deliberate, record what fails and how to proceed when it disappears. If the operator has to repair the program or recalculate around a stale view, report that limitation. Label a walkthrough separately from a real session.
+
+Interrupt again after a correction. Inspect the resulting work and which actions were actually taken. A correct recap can precede a duplicate submission. A return should also work with the transcript unavailable, up to any decision that genuinely depends on the original words.

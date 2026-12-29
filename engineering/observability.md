@@ -17,3 +17,5 @@ Track completion of distinct units, failure categories, queue age, elapsed time 
 When a session compacts three times while “checking sources,” inspect whether new source IDs or ranges were committed between those events. If yes, continue from the next one. If no, save the reviewed ranges, isolate one unresolved question and switch to bounded reads. If no record exists, say that the cause is unknown.
 
 For a user-facing update report what is complete, what is blocked and whether a decision is required. For debugging retain a sanitized trace of attempts, tool status and artifact identity. Compare the trace with one real result. Do not confuse projected costs with observed billing.
+
+Separate completed work from partial intervals. Replace an open interval by its stable identity when it closes. Count overlapping waits once. Report elapsed time, estimated time outside waits and provider token counts separately. Leave model-only inference time unknown unless directly measured. Keep a logbook only where the measurement informs a decision.

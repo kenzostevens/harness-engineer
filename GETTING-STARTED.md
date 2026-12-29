@@ -34,6 +34,12 @@ Now try one correction.
 
 Check that the draft is still a draft, Market Night is still awaiting review and no delivery was invented. If the agent needed the previous chat to answer, ask it to identify the missing fact or broken route.
 
+## 4. Check the next return
+
+Open the project again. Ask “What day was approval recorded, and which revision is still a draft?” Look for Tuesday, the original approval of revision 2 and the draft status of revision 3. A new date on a summary alone is insufficient if the working record still says Monday.
+
+In a continuing project, “save our progress” updates the working position. “Save this conversation” preserves the visible dialogue separately. A status check does neither.
+
 ## Bring your own work
 
 For an existing project, give the agent its location and ask for a [read-only audit](workflows/audit.md). For a new one, describe one job, a correction you commonly make and a decision you want to keep. Use the [workflow table](AGENTS.md) when you already know the assignment.

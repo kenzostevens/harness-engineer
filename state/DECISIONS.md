@@ -57,3 +57,20 @@ Keep the preservation contract portable. Provider adapters supply ordered visibl
 ## 2026-12-28 · Conversation Archival in new workspaces
 
 The owner wants a fresh project to save a chat without the builder present. Bundle a licensed snapshot, record its hashes and route to it on demand. Keep the start path small. Never copy personal mappings, archives or machine settings. A one-off note, a no-retention request or an equivalent existing service can make a local copy inappropriate. Revisit the default if portability, privacy or maintenance costs change. Existing targets need their own upgrade authorization.
+
+## 013 · Accepted 2026-12-29 · Recovery in the delivered workspace
+
+A project can contain a convincing draft while review or delivery is still pending. Carry the update rule and evidence check into the starter. Keep the existing two-file start and point to an existing system of record when available. Preserve on-request archival. A standing instruction belongs only to the project whose owner chose it. Revisit the added text if a fresh agent reliably handles corrections and interruptions with less context.
+
+## 014 · Accepted 2026-12-29 · Private inspection boundaries
+
+A Git-ignored transcript at an alternate location produced ordinary Markdown diagnostics in a fictional trial. Exclude known conversation roots and allow the project to narrow inspection with additional private directories. Keep ordinary historical documents available. Never relax an exclusion while earlier material still depends on it. Recheck when the project moves or the inspection mechanism changes.
+
+## 015 · Accepted 2026-12-29 · Retire superseded workarounds
+
+Keep the required outcome independent of any current workaround. A new capability prompts a comparison with the workaround removed. Preserve the original failure case, unaffected behavior and reversal path. Apply the result only to the tested operating conditions. Keep owner decisions, history and permissions intact.
+
+### When to simplify this edition
+
+* **Starter guidance.** The old starter pointed to a setup note that could remain unchanged indefinitely. We assume an explicit reminder helps preserve a scoped correction. If a client starts preserving the same state by itself, try removing the reminder in a separate starter. Test a fresh return with no chat, a pending delivery and a harmless status check. If the shorter version preserves the required outcomes with less work, change just that starter after review. Keep existing positions intact and restore the prior wording if a later return misses the correction.
+* **Inspection exclusions.** A scanner can read a private Markdown file even when version control ignores it. We assume portable scans still need to recognize private roots without a repository. If the inspection layer gains equivalent isolation, compare direct reads, parent scans, malformed declarations and ordinary neighboring files on disposable copies. Retire duplicate checks only after the replacement refuses every private read while preserving public diagnostics. Keep the declarations readable and restore the old checks before scanning if isolation regresses.

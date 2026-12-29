@@ -18,6 +18,18 @@ Use [Conversation Archival](../conversation-archival/SKILL.md) for a verbatim ar
 
 A routine chat may only need its decision. A foundational discussion can justify all five.
 
+## Saving at project milestones
+
+The default is on request. “Save our progress” updates a working position within scope. It grants no transcript retention. A project owner can separately ask for repeated saves of a dedicated conversation. Only then replace the starter's on-request sentence with a scoped rule. Keep the selection and its authorization private.
+
+For example, a curator requests local preservation of the exhibition planning thread at each approved draft, ending with the opening. Bind the authorized project, exact source and branch, trigger, allowed content, [private destination](../tools/README.md#private-inspection-boundaries), retention terms and endpoint. Keep the normal save procedure available. At each boundary:
+
+1. Confirm the instruction still applies. Honor a pause, stop, no-save or read-only request. A different thread, fork, mixed-purpose source or ambiguity suspends that capture. If only part of a conversation is authorized, require a scoped export. Do not pull unrelated history.
+2. During authorized work invoke the existing [save and verify procedure](../conversation-archival/SKILL.md) on the selected branch. Reuse the destination, verify through the returned cutoff and report missing media. A later authorized save can include a preceding final reply. Without that save the tail remains unverified.
+3. Keep task progress independent. If saving fails, preserve the last verified cutoff, disclose the gap and hold only decisions needing the missing words. Reconcile partial writes before retrying. An index alone is insufficient evidence of source verification.
+
+Test a late reply, a duplicate save, an unrelated session and a revoked instruction with fictional data. End capture at the agreed boundary. The toolkit installs no listener. Any host integration requires its own authorization, evidence and [removal test](../templates/retirement.md).
+
 ## Preserve
 
 Choose the exact thread, branch and cutoff, including steering messages in arrival order. Prefer a supported export or paginated reader. Check both turn and item pagination. Separate application attachment notices from the actual text. Preserve original roles, words, punctuation and corrections. Keep significant visible attachments in approved storage with stable relative links. Do not include hidden reasoning, credentials or system and tool chatter. Record conclusions, evidence and alternatives in separate artifacts where useful.

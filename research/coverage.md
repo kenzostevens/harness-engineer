@@ -33,3 +33,9 @@ A correction can be recorded accurately and still fail to reach an ordinary outp
 ## Lessons from maintaining existing work
 
 In one working system a short reference deliberately left out familiar steps. In another, a delivered artifact needed to exclude the controls used to edit it. [Human factors](../engineering/human-factors.md) explains how to test the reference in use. [Verification](../engineering/verification.md) shows how to check the shared information and the intentional differences separately. The teaching examples are fictional. Local checks support the specific repairs. They do not establish a general performance advantage.
+
+## Returning to interrupted work
+
+A fictional status check and correction showed why an old acknowledgment must remain attached to the edition that reached the recipient. A separate inspection fixture put an ignored transcript beside ordinary notes. The [return pattern](../patterns/continuity.md) and [inspection boundary](../tools/README.md#private-inspection-boundaries) address different risks.
+
+[Task takeover research](https://arxiv.org/abs/2610.36523) distinguishes retrieving an earlier fact from acting on it correctly. [Handoff Debt](https://arxiv.org/abs/2606.02875) measures work successors repeat in coding tasks. Full histories can be valuable. [STALE](https://arxiv.org/abs/2605.06527) motivates testing a change whose consequences are implicit. These studies inform what to check. They do not establish an optimal note length or a performance gain for this release.

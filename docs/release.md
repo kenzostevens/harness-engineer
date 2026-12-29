@@ -10,7 +10,7 @@ Record a significant decision with its reason. The current checkpoint owns unfin
 
 ## Version policy
 
-Development releases use 0.x. During review, a candidate can append `-rc.N` to the proposed version, starting at 1. This identifies the exact files under review. The stable 1.0.0 version requires owner acceptance. Never infer publication or licensing authority from a version or tag. See the [release record](../CHANGELOG.md).
+Development releases use 0.x. During review, a candidate can append `-rc.N` to the proposed version, starting at 1. This identifies the exact files under review. A stable release requires owner acceptance. Never infer publication or licensing authority from a version or tag. See the [release record](../CHANGELOG.md).
 
 The supported interfaces are the shared entry, documented workflow names, manifest contract, CLI behavior and evidence semantics. Use MAJOR for incompatible changes, MINOR for backward-compatible features and PATCH for compatible corrections. A model observation alone need not trigger a release. An incompatible change needs a migration note and a recoverable baseline.
 

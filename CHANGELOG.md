@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 · Continuity and memory · 2026-12-29
+
+* A new workspace keeps a small, replaceable record of current work. Its resume route checks the actual revision, open decisions and uncertain effects even when no chat is available.
+* A scoped correction keeps earlier approvals and unaffected outputs intact. The builder guidance covers interrupted reading, optional project-authorized conversation saves and the limits of work estimates.
+* The inspector excludes history/conversations and optional private roots before reading project Markdown. See [private inspection boundaries](tools/README.md#private-inspection-boundaries). Inspect at the project root. A malformed manifest can now block inspection. Correct the declaration before retrying.
+* Long-lived workarounds include the original limitation, assumption, review trigger, removal test and reversible retirement path. A review date never retires a procedure automatically.
+
+**Compatibility.** A start-only manifest remains valid. If public pages were stored in a newly excluded location, follow the [migration guidance](tools/README.md#private-inspection-boundaries) before validating. The archive format, bundled toolkit, single-note option and on-demand default are unchanged. No automatic startup, archive, monitoring or workspace update runs.
+
 ## 1.0.0 · Main branch update · 2026-12-28
 
 * New workspace builds include their own archival toolkit and an on-demand save route. Single notes and workspaces created with `--no-archival` omit it. Existing projects are unchanged.

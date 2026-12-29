@@ -28,3 +28,9 @@ One short record may serve several responsibilities. Separate them when they hav
 Record the job identity, last confirmed input and output, unconfirmed action, next source and stop condition. For long media or research, keep a small coverage register of item, interval, result and unresolved question. Persist the next unread range. If repeated work produces no progress, change the failed method or report the blocker. Do not reopen the entire archive merely to find your place.
 
 A returning agent must compare the checkpoint with actual files and any external effects. Restore only the context needed for the next decision. The [continuity pattern](../patterns/continuity.md) explains how to split a growing record.
+
+## Resume a long source
+
+For a long read, bind the position to the reader, source edition and representation used. Save the last confirmed range, any gaps and the first unread position. A new extraction can move paragraph numbers even when the underlying book is unchanged.
+
+If the text ends on page 37 and page 38 yields only a figure, keep 38 open until the figure is checked in a suitable viewer. A later reader can use the earlier finding as evidence and must describe their own coverage accurately. On an edition change, retain prior coverage with the old edition, compare affected ranges and reopen uncertain ones. A requested complete reread still starts at the beginning.

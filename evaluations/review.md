@@ -1,6 +1,18 @@
-# Release review · 1.0.0
+# Release review · 1.1.0
 
-The main branch extends the archival workflow from the original 1.0.0 tag. The [fixture tests](test_archival.py) cover preservation, interruption and adapter reuse. Results apply to the tested formats. No general compatibility claim extends to every client or model.
+The accepted candidate passed 92 tests and six installation checks on each of Python 3.9 and 3.12. The stable edition changes only version and release records. See the [release procedure](../docs/release.md) to reproduce the checks.
+
+## What changed and what was observed
+
+* A broad inspection once followed links in a private transcript kept under history/conversations. A temporary fixture reproduced the failure with the old tool. The first repair still allowed a parent to read a nested workspace's custom private folder. Retesting with the revised inspector covered parent and child scans, direct requests, a malformed declaration and a neighboring ordinary document with a real broken link. Tests observe directory traversal and file reads. A declaration applies only within the selected root. Git tracking and export checks remain separate.
+* An operator without the builder or the previous conversation checked an interrupted fictional project. The status request left all 22 files unchanged. A later correction reached the right record and preserved the previous issued copy. The operator also introduced a packing column. The original fields matched and the exact expected file did not. The revised guidance mentions required formats. In a separate exercise with a fixed format, the same reader produced the expected file byte for byte.
+* A third rehearsal used the shorter final starter. The reader applied only the approved change, retained the previous edition and left an unconfirmed submission unresolved. An unavailable quotation stayed unknown. These were exercises by one reader across several assignments. They do not measure the success rate of a model or establish that changing the wording caused a better result.
+* A small generated project's initial entry and setup note measured 308 text tokens, up from 195 on 1.0.0 main with the same inputs. The opt-out measured 217, up from 92. These are sums of per-file o200k_base counts using the release check's fictional inputs. The total cost of a later return depends on what has to be reopened.
+* The [milestone test](test_archival.py) exercises two explicit saves, a late reply, a compaction marker, a duplicate and a changed session. Standing permission remains an operator decision. No service or hook was enabled. No real host compaction, different model family or long-term retention outcome was tested for this release.
+
+## Prior evidence from 1.0.0
+
+The main branch update extended the archival workflow from the original 1.0.0 tag. The [fixture tests](test_archival.py) cover preservation, interruption and adapter reuse. Results apply to the tested formats. No general compatibility claim extends to every client or model.
 
 This update retains the 19 engineering disciplines and 17 portable workflows. The archival workflow also links one self-contained skill package. The [MIT License](../LICENSE) is included in both study editions.
 

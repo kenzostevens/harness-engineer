@@ -25,3 +25,7 @@ Sort by what changes the next decision. Keep always-needed authority close. Move
 Read the latest dated checkpoint. Verify the identity of the job and output. Compare what actually exists with what the last session claimed. If a side effect may already have occurred, reconcile it before retry. If context repeatedly compacts, write down completed ranges, unresolved ranges and the next action. Process one bounded section and advance the cursor. If the cursor does not advance, diagnose the blocker instead of repeating the same read.
 
 The failure test is simple. A brand-new reader should be able to explain the next authorized move and point to what would change it.
+
+Check the [actual return](../patterns/continuity.md#return-after-an-interruption) with the previous chat unavailable. Observe the next action, including an appropriate refusal. Count both the first read and the work spent finding missing context. A tiny summary can be expensive if the next reader has to reconstruct every decision.
+
+Use meaningful work boundaries even when no context meter exists. If a client exposes a reliable warning, it may prompt an earlier checkpoint. Treat the latest request size as an estimate. A smaller request alone does not prove compaction. Keep client thresholds local and [test whether the workaround can be retired](lifecycle.md#test-removal).

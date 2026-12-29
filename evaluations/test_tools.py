@@ -3,12 +3,14 @@
 import hashlib
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "tools/he.py"
@@ -218,6 +220,126 @@ class Cases(unittest.TestCase):
         r = self.run_cli("validate", self.p)
         self.assertNotIn("DO_NOT_INCLUDE", json.dumps(r))
         self.assertEqual(3, r["summary"]["markdown_files"])
+
+    def test_private_folders_are_pruned_before_any_content_read(self):
+        tool = runpy.run_path(str(CLI))
+        inspector = tool["Inspector"]
+        roots = ["history/conversations", "notes/Room One", "notes/café"]
+        self.spec({**self.fixture(), "private_roots": roots[1:]})
+        for folder in ("HiStory/Conversations", "notes/room one", "notes/cafe\u0301"):
+            target = self.p / folder
+            target.mkdir(parents=True)
+            (target / "transcript.md").write_text("[private](should-never-appear.md)")
+        control = self.p / "notes/Room One Other/transcript.md"
+        control.parent.mkdir()
+        control.write_text("[ordinary](check-this.md)")
+        opened = []
+        walked = []
+        read_text, scandir = Path.read_text, os.scandir
+
+        def observe(path, *args, **kwargs):
+            opened.append(path)
+            return read_text(path, *args, **kwargs)
+
+        def visit(path):
+            walked.append(Path(path))
+            return scandir(path)
+
+        with patch.object(Path, "read_text", observe), patch.object(os, "scandir", visit):
+            r = inspector(self.p)
+            r.scan()
+            r.links()
+            r.validate()
+        self.assertIn(control.resolve(), opened)
+        for name in ("HiStory/Conversations", "notes/room one", "notes/cafe\u0301"):
+            self.assertNotIn(self.p.resolve() / name, walked)
+            self.assertNotIn(self.p.resolve() / name / "transcript.md", opened)
+        self.assertTrue(any("check-this" in n["issue"] for n in r.notes))
+        self.assertNotIn("should-never-appear", json.dumps(r.notes))
+        self.assertEqual(r.summary["markdown_files"], 4)
+
+    def test_private_policy_applies_to_explicit_and_indirect_reads(self):
+        self.spec({**self.fixture(), "private_roots": ["notes/tapes"]})
+        folder = self.p / "notes/tapes"
+        folder.mkdir(parents=True)
+        (folder / "log.md").write_text("# PRIVATE\n[secret](bad.md)")
+        (self.p / "NOW.md").write_text("[evidence](notes%2Ftapes/log.md)")
+        for mode in ("inspect", "links", "instructions", "skills", "validate", "freshness"):
+            r = self.run_cli(mode, self.p)
+            self.assertEqual(3, r["summary"]["markdown_files"])
+            self.assertNotIn("bad.md", json.dumps(r))
+        self.run_cli("context", self.p, "notes/./tapes/log.md", status=1)
+        self.run_cli("dependents", self.p, "notes/tapes/log.md", status=2)
+        self.run_cli("skills", self.p, "--manual", "notes/tapes/log.md", status=2)
+        (self.p / "he.json").unlink()
+        (self.p / "history/conversations").mkdir(parents=True)
+        (self.p / "history/conversations/log.md").write_text("# PRIVATE")
+        # The undeclared custom directory is ordinary again. The built-in stays excluded.
+        self.assertEqual(4, self.run_cli("inspect", self.p)["summary"]["markdown_files"])
+        self.run_cli("context", self.p, "history/conversations/log.md", status=1)
+
+    def test_private_roots_fail_closed_before_scan(self):
+        spec = self.fixture()
+        (self.p / "shortcut").symlink_to(self.tmp, target_is_directory=True)
+        for bad in (None, "folder", [0], [""], ["."], ["../x"], ["a/../b"], ["a//b"],
+                    ["a/"], ["a\\b"], ["C:/x"], ["/tmp"], ["a*"], [".git"], ["shortcut"],
+                    ["NOW.md"], ["NOW.md/nested"], ["logs", "Logs"], ["logs", "logs/raw"],
+                    ["logs/raw", "logs"], ["history/conversations/sub"]):
+            with self.subTest(bad=bad):
+                self.spec({**spec, "private_roots": bad})
+                self.run_cli("inspect", self.p, status=2)
+        for raw in ('{"private_roots":["x"],"private_roots":[]}', '{"private_roots":'):
+            (self.p / "he.json").write_text(raw)
+            self.run_cli("inspect", self.p, status=2)
+
+    def test_exclusion_cannot_hide_a_public_contract(self):
+        spec = {**self.fixture(), "private_roots": ["box/stash"]}
+        for change in (
+            {"entry": "box/stash/AGENTS.md"},
+            {"required": ["box/other/../stash/notes.md"]},
+            {"routes": {"job": {"read": ["AGENTS.md", "BOX/stash/r.md#L1"]}}},
+            {"optional": {"box": {"entry": "box/README.md", "required": ["box/stash/a.md"]}}},
+        ):
+            self.spec({**spec, **change})
+            self.run_cli("inspect", self.p, status=2)
+        self.spec(spec)
+        self.run_cli("validate", self.p)
+
+    def test_nested_inspection_respects_child_policies(self):
+        child = self.p / "shelf/desk"
+        child.mkdir(parents=True)
+        (child / "he.json").write_text('{"private_roots":["notes/drafts"]}')
+        for folder in ("history/conversations", "notes/drafts", "notes/drafts-extra"):
+            (child / folder).mkdir(parents=True)
+            (child / folder / "transcript.md").write_text("[fixture](missing.md)")
+        for base in (child, self.p):
+            result = self.run_cli("links", base, status=1)
+            self.assertEqual(result["counts"], {"error": 1})
+            self.assertIn("drafts-extra", result["findings"][0]["location"])
+            for folder in ("history/conversations", "notes/drafts"):
+                name = (child / folder / "transcript.md").relative_to(base)
+                self.run_cli("context", base, name, status=1)
+        (child / "he.json").write_text('{"private_roots":"bad"}')
+        self.run_cli("inspect", self.p, status=2)
+        self.run_cli("context", self.p, "shelf/desk/notes/drafts/transcript.md", status=1)
+
+    def test_misspelled_private_roots_and_indirect_policy(self):
+        for bad in ("private-roots", "Private_Roots", "private_roots ", "privateRoots"):
+            self.spec({bad: ["papers"]})
+            self.run_cli("links", self.p, status=2)
+        file = self.p / "he.json"
+        file.rename(self.tmp / "policy.json")
+        file.symlink_to(self.tmp / "policy.json")
+        self.run_cli("inspect", self.p, status=2)
+
+    def test_start_only_and_reserved_legacy_paths(self):
+        spec = self.fixture()
+        spec["routes"]["start"] = spec["routes"].pop("resume")
+        self.spec(spec)
+        self.run_cli("validate", self.p)
+        spec["required"].append("history/conversations/topics.md")
+        self.spec(spec)
+        self.run_cli("validate", self.p, status=2)
 
     def test_partial_optional_module_fails(self):
         c = self.fixture()
@@ -442,10 +564,35 @@ class Cases(unittest.TestCase):
             {"AGENTS.md", "CLAUDE.md", "GEMINI.md", "NOW.md", "he.json"},
         )
         self.assertNotIn("archiv", (dest / "AGENTS.md").read_text().lower())
-        self.assertEqual(set(json.loads((dest / "he.json").read_bytes())["routes"]), {"start"})
+        self.assertEqual(set(json.loads((dest / "he.json").read_bytes())["routes"]), {"start", "resume"})
         self.assertFalse(self.run_cli("validate", dest)["findings"])
         self.run_cli(*self.workspace_args(dest), "--create", status=2)
         self.assertFalse((dest / "conversation-archival").exists())
+
+    def test_recovery_without_the_builder_or_chat(self):
+        for suffix, flags in (("with-kit", []), ("without-kit", ["--no-archival"])):
+            target = self.tmp / suffix
+            self.run_cli(*self.workspace_args(target), *flags, "--create")
+            spec = json.loads((target / "he.json").read_bytes())
+            resume = spec["routes"]["resume"]
+            self.assertEqual(resume["read"], ["AGENTS.md", "NOW.md"])
+            self.assertEqual(resume["read"], spec["routes"]["start"]["read"])
+            self.assertIn("hold", resume["check"])
+            entry = (target / "AGENTS.md").read_text()
+            note = target / "NOW.md"
+            for cue in ("status question", "receipts", "correction", "review trigger"):
+                self.assertIn(cue, entry)
+            self.assertIn("first job has not run", note.read_text())
+            if not flags:
+                self.assertIn("Never capture automatically", entry)
+            note.write_text("# Held\n\n[Issue 7](seven.md) already sent. Review pending.\n")
+            (target / "seven.md").write_text("# Issue 7\n")
+            before = {p: p.read_bytes() for p in target.rglob("*") if p.is_file()}
+            check = self.run_cli("validate", target)
+            counts = check["summary"]["route_words"]
+            self.assertEqual(counts["start"], counts["resume"])
+            self.assertEqual(before, {p: p.read_bytes() for p in target.rglob("*") if p.is_file()})
+            self.assertFalse((target / "local").exists())
 
     def test_starter_rejects_damage_and_leaves_existing_files_alone(self):
         target = self.tmp / "damaged"

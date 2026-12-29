@@ -7,6 +7,7 @@ import os
 import re
 import sys
 import tempfile
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -112,7 +113,17 @@ def guard(path):
     return root
 
 
-def local(root, raw):
+def path_key(path):
+    """Compare whole components conservatively across case and normalization variants."""
+    return tuple(unicodedata.normalize("NFC", part.casefold()) for part in path.parts)
+
+
+def private_path(relative, roots):
+    key = path_key(relative)
+    return any(key[:len(prefix)] == prefix for prefix in roots)
+
+
+def local(root, raw, blocked=None):
     if not raw or Path(raw).is_absolute() or "\\" in raw:
         raise ValueError("empty, absolute or nonportable path")
     p = Path(os.path.abspath(root / raw))
@@ -121,6 +132,7 @@ def local(root, raw):
         here /= part
         if (
             excluded(part)
+            or (blocked and blocked(here))
             or here.is_symlink()
             or (here.is_dir() and (here / ".git").exists())
         ):
@@ -137,6 +149,64 @@ def read(p):
     if "\x00" in s:
         raise ValueError("binary input")
     return s
+
+
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate manifest field")
+        result[key] = value
+    return result
+
+
+def inspection_policy(root):
+    """Load exclusions before reading any project Markdown, even for a direct lookup."""
+    roots = {("history", "conversations")}
+    file = root / "he.json"
+    if file.is_symlink():
+        raise ValueError("indirect workspace manifest")
+    if not file.exists():
+        return None, set()
+    spec = json.loads(read(file), object_pairs_hook=unique_fields)
+    if not isinstance(spec, dict):
+        raise ValueError("expected a workspace manifest")
+    for field in spec:
+        if field != "private_roots" and re.sub(r"[-_\s]", "", field.casefold()) == "privateroots":
+            raise ValueError("use the exact manifest field private_roots")
+    extra = spec.get("private_roots", [])
+    if not isinstance(extra, list):
+        raise ValueError("private_roots must be a list of directories")
+    for raw in extra:
+        if not isinstance(raw, str) or not raw or not raw.isprintable():
+            raise ValueError("invalid private directory")
+        parts = raw.split("/")
+        if any(not part or part.startswith(".") or part.endswith(".")
+               or part.strip() != part or re.search(r'[\\:*?"<>|#%\[\]]', part)
+               for part in parts):
+            raise ValueError("use plain relative directory names in private_roots")
+        path = Path(raw)
+        key = path_key(path)
+        if any(key[:len(old)] == old or old[:len(key)] == key for old in roots):
+            raise ValueError("overlapping private directories")
+        dest = local(root, raw)
+        while dest != root:
+            if dest.exists() and not dest.is_dir():
+                raise ValueError("private root must be a directory")
+            dest = dest.parent
+        roots.add(key)
+
+    # A private declaration cannot silently hide part of the public contract.
+    public = ["he.json", spec.get("entry", "AGENTS.md"), *spec.get("required", [])]
+    for group in spec.get("optional", {}).values():
+        public.extend([group["entry"], *group["required"]])
+    for route in spec.get("routes", {}).values():
+        public.extend(name.partition("#")[0] for name in route["read"])
+    for name in public:
+        relative = Path(os.path.abspath(root / name)).relative_to(root)
+        if private_path(relative, roots):
+            raise ValueError("private root conflicts with public workspace files")
+    return spec, roots
 
 
 def prose(md):
@@ -164,14 +234,14 @@ def section(md, spec):
     raise ValueError("invalid range, use #L4-L12")
 
 
-def link_target(root, owner, ref):
+def link_target(root, owner, ref, blocked=None):
     """Resolve a Markdown link relative to its page, keeping external URLs out."""
     if re.match(r"^[a-z][\w+.-]*:|^//", ref, re.IGNORECASE):
         return None
     raw = ref.partition("#")[0].partition("?")[0]
     page = PurePosixPath(owner)
     # Literal backslashes remain visible to the portable path guard on every host.
-    return local(root, str(page.parent / unquote(raw) if raw else page))
+    return local(root, str(page.parent / unquote(raw) if raw else page), blocked)
 
 
 class Inspector:
@@ -179,10 +249,27 @@ class Inspector:
         self.root = guard(root)
         if not self.root.is_dir():
             raise ValueError("missing workspace")
+        self.spec, roots = inspection_policy(self.root)
+        self.private_roots = set(roots)
+        self.checked = {self.root}
         self.files = {}
         self.edges = defaultdict(set)
         self.summary = {}
         self.notes = []
+
+    def blocked(self, path):
+        """Both traversal and direct reads visit each parent before its children."""
+        parent = path.parent
+        if parent not in self.checked:
+            _, roots = inspection_policy(parent)
+            base = path_key(parent.relative_to(self.root))
+            self.private_roots.update(base + key for key in roots)
+            self.checked.add(parent)
+        key = path_key(path.relative_to(self.root))
+        return key[-2:] == ("history", "conversations") or key in self.private_roots
+
+    def local(self, name):
+        return local(self.root, name, self.blocked)
 
     def flag(self, place, issue, level="review"):
         self.notes.append({"level": level, "location": place, "issue": issue})
@@ -196,13 +283,15 @@ class Inspector:
             folder = Path(parent)
             for name in dirs[:]:
                 p = folder / name
-                if excluded(name) or p.is_symlink() or (p / ".git").exists():
+                if (excluded(name) or self.blocked(p)
+                        or p.is_symlink() or (p / ".git").exists()):
                     skipped += 1
                     dirs.remove(name)
             dirs.sort()
             for name in sorted(names):
                 p = folder / name
-                if excluded(name) or p.is_symlink() or p.suffix.casefold() != ".md":
+                if (excluded(name) or self.blocked(p)
+                        or p.is_symlink() or p.suffix.casefold() != ".md"):
                     continue
                 key = p.relative_to(self.root).as_posix()
                 try:
@@ -231,7 +320,7 @@ class Inspector:
                     loc = f"{f}:{n}"
                     fragment = ref.partition("#")[2]
                     try:
-                        p = link_target(self.root, f, ref)
+                        p = link_target(self.root, f, ref, self.blocked)
                     except (OSError, ValueError):
                         self.flag(loc, "outside or excluded link, unverified")
                         continue
@@ -268,7 +357,7 @@ class Inspector:
         for raw in dict.fromkeys(paths):
             f, _, part = raw.partition("#")
             try:
-                s = section(read(local(self.root, f)), part)
+                s = section(read(self.local(f)), part)
                 rows[raw] = {
                     "words": len(s.split()),
                     "characters": len(s),
@@ -352,7 +441,7 @@ class Inspector:
         self.summary.update(as_of=today.isoformat(), dated_notes=evidence)
 
     def dependents(self, item):
-        path = local(self.root, item)
+        path = self.local(item)
         if not path.exists():
             raise ValueError("target missing")
         target = path.relative_to(self.root).as_posix()
@@ -383,7 +472,7 @@ class Inspector:
                 for a, b in LINK.findall(line):
                     loc = f"{f}:{number}"
                     try:
-                        target = link_target(self.root, f, a or b)
+                        target = link_target(self.root, f, a or b, self.blocked)
                     except (OSError, ValueError):
                         self.flag(loc, "unverified route outside scan")
                         continue
@@ -414,7 +503,7 @@ class Inspector:
                             )
                         routed[trigger] = key
         for item in manual:
-            key = local(self.root, item).relative_to(self.root).as_posix()
+            key = self.local(item).relative_to(self.root).as_posix()
             if key not in self.files:
                 self.flag(item, "unreadable manual procedure", "error")
             else:
@@ -462,12 +551,11 @@ class Inspector:
         self.summary["native_skills"] = total
 
     def validate(self):
-        p = local(self.root, "he.json")
-        if not p.exists():
+        spec = self.spec
+        if spec is None:
             raise ValueError(
                 "validate requires he.json. For an existing workspace try inspect or links."
             )
-        spec = json.loads(read(p))
         entry = spec["entry"]
         if entry not in self.files or not self.files[entry].strip():
             self.flag("he.json", "entry missing or empty", "error")
@@ -478,12 +566,12 @@ class Inspector:
         required = list(spec["required"])
         active = []
         for directory, group in spec.get("optional", {}).items():
-            module = local(self.root, directory)
+            module = self.local(directory)
             if module.exists():
                 if not module.is_dir() or not isinstance(group["required"], list):
                     raise ValueError("expected module directory and list of files")
                 for name in [group["entry"], *group["required"]]:
-                    if not local(self.root, name).is_relative_to(module):
+                    if not self.local(name).is_relative_to(module):
                         raise ValueError("optional file outside its module")
                 active.append(directory)
                 todo.append(group["entry"])
@@ -495,7 +583,7 @@ class Inspector:
                 seen.add(name)
                 todo.extend(self.edges.get(name, ()))
         for f in set(required):
-            p = local(self.root, f)
+            p = self.local(f)
             if (
                 not p.is_file()
                 or not p.stat().st_size
@@ -539,7 +627,7 @@ class Inspector:
         if not isinstance(hashes, dict) or not hashes or set(hashes) != required:
             raise ValueError("incomplete Conversation Archival inventory")
         for name, digest in hashes.items():
-            path = local(self.root, name)
+            path = self.local(name)
             if (
                 not path.is_file() or path.stat().st_size > 4 * 1024 * 1024
                 or hashlib.sha256(path.read_bytes()).hexdigest() != digest
@@ -577,12 +665,10 @@ def add_archival(files, contract):
     files["AGENTS.md"] += (
         "\n## Save a conversation\n\n"
         "On “Save this conversation” or “Can you save this conversation?”, follow "
-        f"[Conversation Archival]({ARCHIVE_ENTRY}). Open it only for that job. "
-        "Answer capability questions without saving. Never capture automatically.\n\n"
-        "For a private workspace use a separate `local/conversations/<thread-id>/` "
-        "per branch. Reuse it on later saves. In a shared or synced workspace choose "
-        "an approved private destination outside the project. Verify the source "
-        "and report the cutoff and any gaps.\n"
+        f"[Conversation Archival]({ARCHIVE_ENTRY}). Never capture automatically. "
+        "Capability questions need only an answer. Saving progress updates the work record only.\n\n"
+        "Reuse one private `local/conversations/<thread-id>/` per branch. For shared or synced projects "
+        "use approved private storage outside the project. Verify against the source and report cutoff and gaps.\n"
     )
     contract["required"].extend(hashes)
     contract["routes"]["archive"] = {
@@ -620,17 +706,32 @@ def starter(args):
     else:
         files["AGENTS.md"] = (
             text
-            + "\n## Start\n\nRead [current work](NOW.md). Compare the last recorded result with the actual output before resuming.\n\nThe [Claude](CLAUDE.md) and [Gemini](GEMINI.md) entry files route back here.\n"
+            + "\n## Start\n\nRead [current work](NOW.md). For a status question, check the facts and change nothing.\n\n"
+            "After interruption, compaction or handoff, check the current request, pauses and writer. "
+            "Reconcile drafts with approvals, actual revisions and receipts. Confirm uncertain effects at the "
+            "destination before retrying. Resume only authorized, unfinished work.\n\n"
+            "Update the dated position when authorized work changes a result, decision or stopping point. "
+            "Keep corrections scoped and preserve required formats. Follow relevant evidence unless full study is requested.\n\n"
+            "For lasting workarounds record the failure, assumption, review trigger, test without it and reversible removal path.\n\n"
+            "The [Claude](CLAUDE.md) and [Gemini](GEMINI.md) entry files route back here.\n"
         )
         files["NOW.md"] = (
-            "# Current work\n\nOnly the workspace exists. The first job has not run. Check the input and destination before starting.\n"
+            "# Current work\n\nThe first job has not run. Check the input and destination before starting.\n\n"
+            "Replace this note with the task, owner and status, last verified revision and evidence link, "
+            "open questions, actions to avoid repeating and next safe step.\n"
         )
         files["CLAUDE.md"] = "@AGENTS.md\n"
         files["GEMINI.md"] = "Read [the shared manual](AGENTS.md).\n"
         contract = {
             "entry": "AGENTS.md",
             "required": list(files),
-            "routes": {"start": {"read": ["AGENTS.md", "NOW.md"], "check": args.check}},
+            "routes": {
+                "start": {"read": ["AGENTS.md", "NOW.md"], "check": args.check},
+                "resume": {
+                    "read": ["AGENTS.md", "NOW.md"],
+                    "check": "Verify the last result and identify the next permitted step or hold.",
+                },
+            },
         }
         if bundled:
             add_archival(files, contract)

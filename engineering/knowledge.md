@@ -18,6 +18,14 @@ A rule like “use the second method from the October meeting” dies with its s
 
 Ask who can observe the fact now. A pricing decision, public page, billing setting and an issued invoice can each truthfully differ. Keep an [evidence record](../templates/evidence.md) per surface. If the source can no longer be reached, report the last checked value with its date or leave it unknown. Reconfirm before a consequential claim. Generated indexes help discovery. They do not establish freshness.
 
+## Carry a correction forward
+
+When evidence accumulates without clarifying a decision, stop collecting long enough to state the strongest supportable answer, the best objection and what would change the answer. Preserve an open question when the evidence cannot decide it.
+
+A publisher learns in May that a reduced rate applied to digital orders from April. Record both dates, the earlier decision and the affected editions. Recheck April's digital report. Preserve print orders and the exact invoice originally issued. Whether to issue a credit is a separate decision.
+
+For a project that needs to learn over time, distinguish the strength of the evidence from the ability to apply a lesson. Try a changed case that could overturn it. Later, check whether the lesson actually changed an unprompted decision, what else might explain that change and what remained unaffected. Until a real opportunity appears, leave later use unknown. A routine correction rarely needs a separate register.
+
 ## Keep relevance separate from retention
 
 A high-priority decision may survive only as a checked text record after the source media expires. Include that decision in the relevant briefing and state which details can no longer be verified. An exception for one item does not lower the retention standard for the next. Conversely, a low-priority item may have a binding preservation requirement. Resolve scope, permitted retention and the strength of evidence independently.

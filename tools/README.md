@@ -72,6 +72,22 @@ The workspace includes one shared entry, Claude and Gemini pointers, a current r
 
 For a custom build, take these same files from a clean starter, link the skill from the project's own manual and merge the ignore rule without replacing existing rules. If using `he.json`, retain the archive route, required paths and checksum record. The validator compares the toolkit with its recorded hashes. To refresh, compare a fresh starter with the installed copy, preserve local changes, then replace only the approved files and their receipt. Test a fictional save and source check from the target alone. There is no background update.
 
+New workspaces use the same two files for start and resume, even with `--no-archival`. They explain when to update a checkpoint and how to verify the next move after an interruption. Validation checks that each declared route has a nonempty check. The starter tests separately require a resume route in new workspaces. Existing start-only manifests remain supported.
+
+## Private inspection boundaries
+
+Start at the workspace root. All inspection commands, including direct context reads, exclude `local/` and `history/conversations/` at any depth by default. They also skip the categories below. A custom private directory can be declared in the top-level `he.json` before storing anything there. For example, add this field to the existing object.
+
+~~~json
+{"private_roots": ["notes/interviews", "records/unpublished"]}
+~~~
+
+Use a list of plain relative directories separated by forward slashes. Avoid absolute paths, dot components, patterns, links, duplicate or overlapping roots, and built-in exclusions. Comparisons ignore case and normalize Unicode. Public entries, required files, optional module files and reading routes cannot be hidden by the declaration. Keep the manifest itself public. A malformed or ambiguous declaration stops inspection before the Markdown scan. Use the exact spelling `private_roots`. Test the exclusion with a fictional file before adding private material. Without a declaration, only built-in and applicable enclosing exclusions protect a custom path. Child manifests can narrow a scan or direct lookup from the selected root. Selecting a subdirectory as the root bypasses declarations above it, so always select the owning root.
+
+**Migrating public material.** If a previous route used a public page under a reserved directory, keep the private history in place. With authorization, put only the reviewed public material in an ordinary location, update its links and manifest together, and verify both the public route and the private exclusion. If unsure, hold inspection and ask the owner to identify the public copy.
+
+The inspector does not implement Git ignore rules. An ignore pattern alone cannot keep custom material out of inspection. Conversely, a private root does not prevent a Git add, cloud sync or other program from reading it. The bundle check only looks for the starter's literal ignore rule. Check the actual destination separately with the repository's effective ignore rules and tracked files, and inspect the intended distribution. Retain the exclusion while private data remains, even after capture stops. For shared folders prefer an approved private location outside the tree.
+
 ## Scope and limitations
 
 The [package manifest](../he.json) defines required files and optional modules. Each optional directory has its own entry and file list. A module may be omitted as a whole. If installed, its entry and required files must live inside its directory. Put shared requirements in the top-level list. The example module, if present, contains a miniature with its own manifest. Each route begins at the declared entry. Its read list is an estimate of the starting path. It cannot observe a model’s context. A Markdown destination has to be reachable from the entry somewhere in the supported link graph. Route ordering, factual validity and the meaning of the acceptance check need human or agent review.

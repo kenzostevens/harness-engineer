@@ -167,8 +167,10 @@ def main():
                           "--boundary", "Local only", "--check", "Recover one decision",
                           "--create")
             require(created["conversation_archival"], "missing workspace default")
-            require("archive" in run(root, "validate", str(workspace))["route_words"],
-                    "missing archive route in new workspace")
+            routes = run(root, "validate", str(workspace))["route_words"]
+            require("archive" in routes, "missing archive route in new workspace")
+            require("resume" in routes and routes["resume"] == routes["start"],
+                    "missing or divergent recovery route in new workspace")
             require(not (workspace / "local").exists(), "unexpected private state")
             teaching = {n for n in names if not n.startswith("evaluations/") and n != "docs/genesis.md"}
             check_study(root, "maintainer", set(names))

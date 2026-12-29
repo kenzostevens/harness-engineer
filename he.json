@@ -185,7 +185,7 @@
         "state/NOW.md",
         "templates/handoff.md"
       ],
-      "check": "Identify the last confirmed action and next safe step."
+      "check": "Verify the last result, any later correction and outstanding effects before identifying the next authorized step or hold."
     },
     "full": {
       "read": [

@@ -643,6 +643,37 @@ async function trial(fault){
             self.assertEqual(self.call("probe", "current", "--sessions", self.d)["thread"], "current-id")
             self.assertEqual(self.call(*spec)["added"], 0)
 
+    def test_project_milestones_keep_late_reply_and_stop_on_thread_change(self):
+        folder = self.d / "sessions"
+        folder.mkdir()
+        selected = folder / "rollout-fixture-first.jsonl"
+        selected.write_bytes(lines(cx("first"), message("q", "user", "Review this edition"),
+                                   message("p", "assistant", "Checking", phase="commentary")))
+        other = folder / "rollout-fixture-other.jsonl"
+        other.write_bytes(lines(cx("other"), message("f", "user", "private-content")))
+        options = ("--sessions", self.d, "--expect", "codex")
+        save = ("save", "current", "--out", self.out, *options)
+        verify = ("verify", self.out, "--source", "current", *options)
+        with patch.dict(os.environ, {"CODEX_THREAD_ID": "first"}):
+            first = self.call(*save)
+            self.assertEqual(first["cutoff"], "p")
+            part = next(self.out.glob("part-*"))
+            before = hashes(part)
+            with selected.open("ab") as stream:
+                stream.write(lines(message("a", "assistant", "Verified", phase="final_answer"),
+                                   dict(type="compacted", payload={}),
+                                   message("q2", "user", "Next revision")))
+            self.assertEqual(self.call(*verify, "--until", "p")["messages"], 2)
+            self.assertEqual(self.call(*save)["added"], 2)
+            self.assertEqual(self.call(*save)["added"], 0)
+            self.assertEqual(self.call(*verify, "--until", "q2")["messages"], 4)
+            self.assertEqual(hashes(part), before)
+            self.assertEqual([r["id"] for r in self.rows()], ["q", "p", "a", "q2"])
+        saved = hashes(self.out)
+        with patch.dict(os.environ, {"CODEX_THREAD_ID": "other"}):
+            self.call(*save, fail=True)
+        self.assertEqual(hashes(self.out), saved)
+
 
 if __name__ == "__main__":
     unittest.main()
